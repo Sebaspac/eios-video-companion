@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-24T14:29:43+00:00",
+  "title": "Design System: EioS Video Companion",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(14.5% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(100.0% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Logo Red / Signal",
+        "canonical": "oklch(62.6% 0.257 29.2)",
+        "tonalRamp": [
+          "#1f0000",
+          "#4b0000",
+          "#7c0101",
+          "#b20100",
+          "#f00503",
+          "#fe7362",
+          "#feb6aa",
+          "#ffe9e5"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "oklch(36.0% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(46.8% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Access Grey",
+        "canonical": "oklch(96.7% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(91.6% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero H1 first line (bold, ink), 'Your companion video'; one line at lg, no orphan on phones."
+      },
+      "display-light": {
+        "displayName": "Display Light",
+        "purpose": "Hero H1 second line in ink-soft; the two-weight cover echo."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Small headings; 600 for the one-line statement under 'What is EioS?'."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Opening paragraph of hero, about and access sections, in ink-soft."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, max 62ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, nav links, button text."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Figure captions, helper text, disclaimer, in ink-muted."
+      },
+      "data": {
+        "displayName": "Data (Mono)",
+        "purpose": "Codes, step numbers, years, counts, timecodes only."
+      },
+      "data-lg": {
+        "displayName": "Data Large (Mono)",
+        "purpose": "Step-schema numerals from sm."
+      }
+    },
+    "shadows": [
+      {
+        "name": "object-lg",
+        "value": "0 30px 60px -30px rgba(10,10,10,0.45), 0 4px 3px -3px rgba(10,10,10,0.35)",
+        "purpose": "Hero 3D book; sits on the book's back plane and turns with it."
+      },
+      {
+        "name": "object-sm",
+        "value": "0 22px 44px -24px rgba(10,10,10,0.45), 0 4px 3px -3px rgba(10,10,10,0.3)",
+        "purpose": "Small 3D book; the video tile uses the first layer only."
+      },
+      {
+        "name": "header-scrolled",
+        "value": "0 8px 24px -20px rgba(10,10,10,0.35)",
+        "purpose": "Sticky header once scrolled past 8px."
+      },
+      {
+        "name": "cover-hairline",
+        "value": "inset 0 0 0 1px rgba(10,10,10,0.08)",
+        "purpose": "Separates the white cover from the white page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrances, schema cell fills, poster cross-fades."
+      },
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "State transitions on buttons, fields, stepper, header."
+      },
+      {
+        "name": "rise",
+        "value": "rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both (opacity 0, translateY 14px to none)",
+        "purpose": "The one authored entrance: hero actions (+120ms) and framed cover (+200ms, 1.2s)."
+      },
+      {
+        "name": "schema-reading-head",
+        "value": "stagger 90ms, hold 280ms, fill 100ms, release 300ms; once at 40% visibility",
+        "purpose": "Step schema stations fill with ink in path order on first view."
+      },
+      {
+        "name": "book-turn",
+        "value": "rotateY(-16deg) + perspective-origin to mid-height, 600ms ease-out-expo",
+        "purpose": "3D book on hover; fine pointer and motion-safe only."
+      },
+      {
+        "name": "check-draw",
+        "value": "stroke-dashoffset 1 to 0, 320ms after 60ms, ease-out-quart; box fade + 4px settle 200ms",
+        "purpose": "One-time success moment when a code is accepted."
+      },
+      {
+        "name": "faq-height",
+        "value": "block-size via ::details-content + interpolate-size, 280ms ease-out-quart; plus stroke rotate+fade 200ms",
+        "purpose": "FAQ open/close where supported; instant elsewhere."
+      },
+      {
+        "name": "state",
+        "value": "200ms ease-out-quart",
+        "purpose": "Button and field colour/border changes."
+      },
+      {
+        "name": "poster-fade",
+        "value": "500ms ease-out-expo",
+        "purpose": "Cross-fade between player stage messages and into the video."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animations/transitions 0.01ms, scroll-behavior auto; reading head, check draw and book turn skipped",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Signal Button",
+      "kind": "button",
+      "refersTo": "button-primary-lg",
+      "description": "The one primary action per screen: ink button, label aligned to the start, the red logo bar flush with the top edge over the label's first letter (left = inline padding, 17px tall on lg, 12px on default/sm); hidden while aria-busy.",
+      "html": "<button class=\"ds-btn-signal\">Unlock my video <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/></svg></button>",
+      "css": ".ds-btn-signal { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif; font-weight: 500; white-space: nowrap; border: 0; border-radius: 0; cursor: pointer; transition: background-color 200ms cubic-bezier(0.25, 1, 0.5, 1), color 200ms cubic-bezier(0.25, 1, 0.5, 1), border-color 200ms cubic-bezier(0.25, 1, 0.5, 1), transform 200ms cubic-bezier(0.25, 1, 0.5, 1); height: 56px; padding: 0 28px; justify-content: flex-start; font-size: 1rem; background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); } .ds-btn-signal::before { content: ''; position: absolute; top: 0; left: 28px; width: 5px; height: 17px; background: var(--signal, #fe0101); pointer-events: none; } .ds-btn-signal[aria-busy='true']::before { opacity: 0; } .ds-btn-signal:hover { background: var(--ink-soft, #3d3d3d); } .ds-btn-signal:active { transform: translateY(1px); } .ds-btn-signal:focus-visible { outline: 2px solid var(--signal, #fe0101); outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default action without the red mark: ink fill, paper text, square, 44px.",
+      "html": "<button class=\"ds-btn-primary\">Visit the official EioS website <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></button>",
+      "css": ".ds-btn-primary { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif; font-weight: 500; white-space: nowrap; border: 0; border-radius: 0; cursor: pointer; transition: background-color 200ms cubic-bezier(0.25, 1, 0.5, 1), color 200ms cubic-bezier(0.25, 1, 0.5, 1), border-color 200ms cubic-bezier(0.25, 1, 0.5, 1), transform 200ms cubic-bezier(0.25, 1, 0.5, 1); height: 44px; padding: 0 20px; font-size: 0.9375rem; background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); } .ds-btn-primary:hover { background: var(--ink-soft, #3d3d3d); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--signal, #fe0101); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action: 1px ink frame that fills with ink on hover.",
+      "html": "<button class=\"ds-btn-outline\">Visit EioS <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></button>",
+      "css": ".ds-btn-outline { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif; font-weight: 500; white-space: nowrap; border: 0; border-radius: 0; cursor: pointer; transition: background-color 200ms cubic-bezier(0.25, 1, 0.5, 1), color 200ms cubic-bezier(0.25, 1, 0.5, 1), border-color 200ms cubic-bezier(0.25, 1, 0.5, 1), transform 200ms cubic-bezier(0.25, 1, 0.5, 1); height: 44px; padding: 0 16px; font-size: 0.875rem; background: transparent; color: var(--ink, #0a0a0a); border: 1px solid var(--ink, #0a0a0a); } .ds-btn-outline:hover { background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: 2px solid var(--signal, #fe0101); outline-offset: 3px; }"
+    },
+    {
+      "name": "Link Button",
+      "kind": "button",
+      "refersTo": "button-link",
+      "description": "Text action with a 1px underline that thickens to 2px on hover; 44px target.",
+      "html": "<a class=\"ds-btn-link\" href=\"#\">What is EioS? <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; font-family: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 0.9375rem; color: var(--ink, #0a0a0a); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; } .ds-btn-link:hover { text-decoration-thickness: 2px; } .ds-btn-link:focus-visible { outline: 2px solid var(--signal, #fe0101); outline-offset: 3px; }"
+    },
+    {
+      "name": "Access Code Field",
+      "kind": "input",
+      "refersTo": "input-code",
+      "description": "Visible label, 56px square field with 1px ink frame, mono code entry; focus = red outline with the border staying ink; red border only when invalid.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-code\">Book access code</label><input class=\"ds-input-code\" id=\"ds-code\" placeholder=\"XXXX-XXXX-XXXX\" autocomplete=\"off\" /><p class=\"ds-helper\">The 12-character code is printed in your book.</p></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 12px; max-width: 420px; } .ds-label { font-family: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.375; font-weight: 500; color: var(--ink, #0a0a0a); } .ds-input-code { height: 56px; width: 100%; padding: 0 16px; border: 1px solid var(--ink, #0a0a0a); border-radius: 0; background: var(--paper, #ffffff); color: var(--ink, #0a0a0a); font-family: var(--font-plex-mono, 'IBM Plex Mono'), ui-monospace, monospace; font-size: 1.125rem; letter-spacing: 0.14em; transition: border-color 200ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-input-code::placeholder { color: var(--ink-muted, #5a5a5a); } .ds-input-code[aria-invalid='true'] { border-color: var(--signal, #fe0101); } .ds-input-code:focus-visible { outline: 2px solid var(--signal, #fe0101); outline-offset: 3px; } .ds-helper { margin: 0; font-family: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; line-height: 1.5; color: var(--ink-muted, #5a5a5a); }"
+    },
+    {
+      "name": "Language Select",
+      "kind": "input",
+      "refersTo": "select-trigger",
+      "description": "Radix select trigger skinned as a field: 56px, 1px ink frame, ink chevron; focus = red outline only, red border only when invalid.",
+      "html": "<button class=\"ds-select\" type=\"button\"><span class=\"ds-select-value\">Select a language</span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>",
+      "css": ".ds-select { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 420px; height: 56px; padding: 0 16px; border: 1px solid var(--ink, #0a0a0a); border-radius: 0; background: var(--paper, #ffffff); color: var(--ink, #0a0a0a); font-family: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif; font-size: 1rem; text-align: left; cursor: pointer; transition: border-color 200ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-select-value { color: var(--ink-muted, #5a5a5a); } .ds-select:focus-visible { outline: 2px solid var(--signal, #fe0101); outline-offset: 3px; } .ds-select[aria-invalid='true'] { border-color: var(--signal, #fe0101); }"
+    },
+    {
+      "name": "Access Stepper",
+      "kind": "custom",
+      "refersTo": "stepper-indicator",
+      "description": "Read-only progress: 32px square mono indicators; completed and active fill with ink; the active one carries the red bar flush with its top edge.",
+      "html": "<ol class=\"ds-stepper\" aria-label=\"Your progress\"><li class=\"ds-step is-done\"><span class=\"ds-ind\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><span class=\"ds-step-title\">Enter code</span></li><li class=\"ds-sep is-done\" aria-hidden=\"true\"></li><li class=\"ds-step is-active\"><span class=\"ds-ind\">2</span><span class=\"ds-step-title\">Choose language</span></li><li class=\"ds-sep\" aria-hidden=\"true\"></li><li class=\"ds-step\"><span class=\"ds-ind\">3</span><span class=\"ds-step-title\">Watch</span></li></ol>",
+      "css": ".ds-stepper { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; max-width: 560px; font-family: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif; } .ds-step { display: flex; align-items: center; gap: 12px; flex: none; } .ds-ind { position: relative; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid rgba(10,10,10,0.4); font-family: var(--font-plex-mono, 'IBM Plex Mono'), ui-monospace, monospace; font-size: 0.8125rem; color: var(--ink-muted, #5a5a5a); transition: background-color 300ms cubic-bezier(0.25, 1, 0.5, 1), color 300ms cubic-bezier(0.25, 1, 0.5, 1), border-color 300ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-step.is-done .ds-ind, .ds-step.is-active .ds-ind { background: var(--ink, #0a0a0a); border-color: var(--ink, #0a0a0a); color: var(--paper, #ffffff); } .ds-step.is-active .ds-ind::before { content: ''; position: absolute; top: -1px; left: 4px; width: 4px; height: 30%; background: var(--signal, #fe0101); } .ds-step-title { font-size: 0.875rem; color: var(--ink, #0a0a0a); white-space: nowrap; } .ds-step:not(.is-done):not(.is-active) .ds-step-title { color: var(--ink-muted, #5a5a5a); } .ds-sep { flex: 1; min-width: 24px; height: 1px; margin: 0 12px; background: rgba(10,10,10,0.25); } .ds-sep.is-done { background: var(--ink, #0a0a0a); }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Sticky 72px paper bar with hairline base: logo, label-type links underlined on hover/current, outline exit button.",
+      "html": "<header class=\"ds-header\"><svg class=\"ds-header-logo\" viewBox=\"0 0 1000 424.13\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"eios-logo-title\"/><path fill=\"currentColor\" d=\"M357.32 0H0V424.13H1000V0H434.36V26.48H973.52V397.64H26.48V26.48H357.32Z\"/><path fill=\"var(--signal, #fe0101)\" d=\"M155.03 324.33V100.64H328.79V138.48H202.34V188.07H320V225.76H202.34V286.64H333.27V324.33ZM373.38 324.33V162.29H418.3V324.33ZM455.25 241.02Q455.25 219.66 466.28 199.67Q477.31 179.68 497.53 169.15Q517.75 158.62 542.69 158.62Q581.22 158.62 605.83 182.5Q630.45 206.38 630.45 242.85Q630.45 279.62 605.59 303.81Q580.74 328 543.01 328Q519.67 328 498.49 317.92Q477.31 307.85 466.28 288.4Q455.25 268.94 455.25 241.02ZM501.29 243.31Q501.29 267.42 513.28 280.24Q525.27 293.05 542.85 293.05Q560.43 293.05 572.34 280.24Q584.25 267.42 584.25 243Q584.25 219.2 572.34 206.38Q560.43 193.57 542.85 193.57Q525.27 193.57 513.28 206.38Q501.29 219.2 501.29 243.31ZM654.92 251.55 700.96 247.28Q705.12 269.4 717.83 279.78Q730.54 290.15 752.12 290.15Q774.98 290.15 786.56 280.92Q798.15 271.69 798.15 259.33Q798.15 251.4 793.28 245.83Q788.4 240.26 776.25 236.14Q767.94 233.39 738.37 226.37Q700.32 217.37 684.98 204.25Q663.4 185.78 663.4 159.23Q663.4 142.14 673.55 127.27Q683.7 112.39 702.8 104.61Q721.9 96.82 748.92 96.82Q793.04 96.82 815.34 115.29Q837.64 133.75 838.76 164.57L791.44 166.56Q788.4 149.32 778.41 141.76Q768.42 134.21 748.44 134.21Q727.82 134.21 716.15 142.3Q708.64 147.48 708.64 156.18Q708.64 164.12 715.67 169.76Q724.62 176.93 759.15 184.72Q793.68 192.5 810.22 200.81Q826.77 209.13 836.12 223.55Q845.47 237.97 845.47 259.18Q845.47 278.4 834.28 295.19Q823.09 311.97 802.63 320.14Q782.17 328.3 751.64 328.3Q707.2 328.3 683.38 308.69Q659.56 289.09 654.92 251.55Z\"/></svg><nav aria-label=\"Main\"><ul class=\"ds-nav\"><li><a href=\"#\" aria-current=\"true\">What is EioS</a></li><li><a href=\"#\">Meet Michael</a></li><li><a href=\"#\">Watch your video</a></li><li><a class=\"ds-nav-out\" href=\"#\">Visit EioS <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></li></ul></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 32px; height: 72px; padding: 0 32px; background: var(--paper, #ffffff); border-bottom: 1px solid var(--line, #e3e3e3); color: var(--ink, #0a0a0a); font-family: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif; } .ds-header-logo { height: 40px; width: auto; display: block; } .ds-nav { display: flex; align-items: center; gap: 40px; list-style: none; margin: 0; padding: 0; } .ds-nav a { display: inline-flex; align-items: center; gap: 10px; height: 44px; font-size: 0.9375rem; font-weight: 500; color: var(--ink, #0a0a0a); text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 0.35em; white-space: nowrap; } .ds-nav a:hover, .ds-nav a[aria-current='true'] { text-decoration-line: underline; } .ds-nav a:focus-visible { outline: 2px solid var(--signal, #fe0101); outline-offset: 3px; } .ds-nav a.ds-nav-out { padding: 0 16px; border: 1px solid var(--ink, #0a0a0a); font-size: 0.875rem; text-decoration: none; transition: background-color 200ms cubic-bezier(0.25, 1, 0.5, 1), color 200ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-nav a.ds-nav-out:hover { background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); }"
+    },
+    {
+      "name": "Player Poster",
+      "kind": "custom",
+      "refersTo": "player-stage",
+      "description": "Fixed 16:9 ink stage shared by every non-playing state: inset hairline frame, white logo, one message in a fixed-height slot.",
+      "html": "<div class=\"ds-stage\"><span class=\"ds-stage-frame\" aria-hidden=\"true\"></span><div class=\"ds-stage-body\"><svg class=\"ds-stage-logo\" viewBox=\"0 0 1000 424.13\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"eios-logo-title\"/><path fill=\"currentColor\" d=\"M357.32 0H0V424.13H1000V0H434.36V26.48H973.52V397.64H26.48V26.48H357.32Z\"/><path fill=\"var(--signal, #fe0101)\" d=\"M155.03 324.33V100.64H328.79V138.48H202.34V188.07H320V225.76H202.34V286.64H333.27V324.33ZM373.38 324.33V162.29H418.3V324.33ZM455.25 241.02Q455.25 219.66 466.28 199.67Q477.31 179.68 497.53 169.15Q517.75 158.62 542.69 158.62Q581.22 158.62 605.83 182.5Q630.45 206.38 630.45 242.85Q630.45 279.62 605.59 303.81Q580.74 328 543.01 328Q519.67 328 498.49 317.92Q477.31 307.85 466.28 288.4Q455.25 268.94 455.25 241.02ZM501.29 243.31Q501.29 267.42 513.28 280.24Q525.27 293.05 542.85 293.05Q560.43 293.05 572.34 280.24Q584.25 267.42 584.25 243Q584.25 219.2 572.34 206.38Q560.43 193.57 542.85 193.57Q525.27 193.57 513.28 206.38Q501.29 219.2 501.29 243.31ZM654.92 251.55 700.96 247.28Q705.12 269.4 717.83 279.78Q730.54 290.15 752.12 290.15Q774.98 290.15 786.56 280.92Q798.15 271.69 798.15 259.33Q798.15 251.4 793.28 245.83Q788.4 240.26 776.25 236.14Q767.94 233.39 738.37 226.37Q700.32 217.37 684.98 204.25Q663.4 185.78 663.4 159.23Q663.4 142.14 673.55 127.27Q683.7 112.39 702.8 104.61Q721.9 96.82 748.92 96.82Q793.04 96.82 815.34 115.29Q837.64 133.75 838.76 164.57L791.44 166.56Q788.4 149.32 778.41 141.76Q768.42 134.21 748.44 134.21Q727.82 134.21 716.15 142.3Q708.64 147.48 708.64 156.18Q708.64 164.12 715.67 169.76Q724.62 176.93 759.15 184.72Q793.68 192.5 810.22 200.81Q826.77 209.13 836.12 223.55Q845.47 237.97 845.47 259.18Q845.47 278.4 834.28 295.19Q823.09 311.97 802.63 320.14Q782.17 328.3 751.64 328.3Q707.2 328.3 683.38 308.69Q659.56 289.09 654.92 251.55Z\"/></svg><p class=\"ds-stage-msg\">Choose your language to start.</p></div></div>",
+      "css": ".ds-stage { position: relative; display: grid; place-items: center; width: 100%; max-width: 720px; aspect-ratio: 16 / 9; background: var(--ink, #0a0a0a); color: var(--paper, #ffffff); font-family: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif; text-align: center; overflow: hidden; } .ds-stage-frame { position: absolute; inset: 20px; border: 1px solid rgba(255,255,255,0.2); pointer-events: none; } .ds-stage-body { position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; } .ds-stage-logo { height: 56px; width: auto; display: block; } .ds-stage-msg { margin: 0; min-height: 7rem; font-size: 1.0625rem; line-height: 1.7; color: rgba(255,255,255,0.8); transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1); }"
+    },
+    {
+      "name": "Step Schema",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Signature figure: one 2px ink frame around an invisible 7x2 grid; a 1px snake path joins the numbered stations (16px mono numerals); 14 is a filled ink terminal reached by an arrowhead; the red bar sits flush in a gap of the frame over 01.",
+      "html": "<figure class=\"ds-schema\"><ol aria-label=\"The EioS method as a sequence of 14 steps\"><li style=\"grid-row:1;grid-column:1\"><span class=\"ds-seg ds-seg-r\"></span><span class=\"ds-cut\"><span class=\"ds-gap\"></span><span class=\"ds-bar\"></span></span><span class=\"ds-num\">01</span></li><li style=\"grid-row:1;grid-column:2\"><span class=\"ds-seg ds-seg-l\"></span><span class=\"ds-seg ds-seg-r\"></span><span class=\"ds-num\">02</span></li><li style=\"grid-row:1;grid-column:3\"><span class=\"ds-seg ds-seg-l\"></span><span class=\"ds-seg ds-seg-r\"></span><span class=\"ds-num\">03</span></li><li style=\"grid-row:1;grid-column:4\"><span class=\"ds-seg ds-seg-l\"></span><span class=\"ds-seg ds-seg-r\"></span><span class=\"ds-num\">04</span></li><li style=\"grid-row:1;grid-column:5\"><span class=\"ds-seg ds-seg-l\"></span><span class=\"ds-seg ds-seg-r\"></span><span class=\"ds-num\">05</span></li><li style=\"grid-row:1;grid-column:6\"><span class=\"ds-seg ds-seg-l\"></span><span class=\"ds-seg ds-seg-r\"></span><span class=\"ds-num\">06</span></li><li style=\"grid-row:1;grid-column:7\"><span class=\"ds-seg ds-seg-l\"></span><span class=\"ds-seg ds-seg-d\"></span><span class=\"ds-num\">07</span></li><li style=\"grid-row:2;grid-column:7\"><span class=\"ds-seg ds-seg-u\"></span><span class=\"ds-seg ds-seg-l\"></span><span class=\"ds-num\">08</span></li><li style=\"grid-row:2;grid-column:6\"><span class=\"ds-seg ds-seg-r\"></span><span class=\"ds-seg ds-seg-l\"></span><span class=\"ds-num\">09</span></li><li style=\"grid-row:2;grid-column:5\"><span class=\"ds-seg ds-seg-r\"></span><span class=\"ds-seg ds-seg-l\"></span><span class=\"ds-num\">10</span></li><li style=\"grid-row:2;grid-column:4\"><span class=\"ds-seg ds-seg-r\"></span><span class=\"ds-seg ds-seg-l\"></span><span class=\"ds-num\">11</span></li><li style=\"grid-row:2;grid-column:3\"><span class=\"ds-seg ds-seg-r\"></span><span class=\"ds-seg ds-seg-l\"></span><span class=\"ds-num\">12</span></li><li style=\"grid-row:2;grid-column:2\"><span class=\"ds-seg ds-seg-r\"></span><span class=\"ds-seg ds-seg-l\"></span><span class=\"ds-num\">13</span></li><li class=\"ds-end\" style=\"grid-row:2;grid-column:1\"><span class=\"ds-station\"></span><span class=\"ds-seg ds-seg-t\"></span><svg class=\"ds-arrow\" viewBox=\"0 0 6 9\" aria-hidden=\"true\"><path d=\"M5.5 0.5 1 4.5l4.5 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/></svg><span class=\"ds-num\">14</span></li></ol></figure>",
+      "css": ".ds-schema { margin: 0; max-width: 480px; font-family: var(--font-plex-mono, 'IBM Plex Mono'), ui-monospace, monospace; } .ds-schema ol { --station: 2rem; display: grid; grid-template-columns: repeat(7, 1fr); margin: 0; padding: 0; list-style: none; border: 2px solid var(--ink, #0a0a0a); background: var(--paper, #ffffff); } .ds-schema li { position: relative; aspect-ratio: 1; color: var(--ink, #0a0a0a); } .ds-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; line-height: 1; } .ds-end .ds-num { color: var(--paper, #ffffff); } .ds-station { position: absolute; top: 50%; left: 50%; width: var(--station); height: var(--station); transform: translate(-50%, -50%); background: var(--ink, #0a0a0a); } .ds-seg { position: absolute; background: var(--ink, #0a0a0a); } .ds-seg-l { top: 50%; left: 0; height: 1px; width: calc(50% - var(--station) / 2); } .ds-seg-r { top: 50%; right: 0; height: 1px; width: calc(50% - var(--station) / 2); } .ds-seg-t { top: 50%; right: 0; height: 1px; width: calc(50% - var(--station) / 2 - 7px); } .ds-seg-u { top: 0; left: 50%; width: 1px; height: calc(50% - var(--station) / 2); } .ds-seg-d { bottom: 0; left: 50%; width: 1px; height: calc(50% - var(--station) / 2); } .ds-arrow { position: absolute; top: calc(50% - 4px); left: calc(50% + var(--station) / 2 + 6px); width: 6px; height: 9px; overflow: visible; } .ds-cut { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); } .ds-gap { position: absolute; top: 0; left: 50%; width: 9px; height: 2px; transform: translateX(-50%); background: var(--paper, #ffffff); } .ds-bar { position: relative; display: block; width: 5px; height: 12px; background: var(--signal, #fe0101); }"
+    },
+    {
+      "name": "FAQ Item",
+      "kind": "custom",
+      "refersTo": "faq-summary",
+      "description": "Native details/summary between hairlines: Inter 600 question, 20px line plus whose vertical stroke rotates 90 degrees and fades into a minus; answer in ink-soft at 62ch.",
+      "html": "<div class=\"ds-faq\"><details class=\"ds-faq-item\" open><summary><span class=\"ds-faq-q\">Can I watch the video again later?</span><svg class=\"ds-faq-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path class=\"ds-faq-v\" d=\"M12 5v14\"/></svg></summary><p class=\"ds-faq-a\">Yes. Once unlocked, your access is saved in this browser, so you can pause, rewatch and return whenever you need to.</p></details><details class=\"ds-faq-item\"><summary><span class=\"ds-faq-q\">Where do I find my access code?</span><svg class=\"ds-faq-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path class=\"ds-faq-v\" d=\"M12 5v14\"/></svg></summary><p class=\"ds-faq-a\">The 12-character code is printed in your book.</p></details></div>",
+      "css": ".ds-faq { max-width: 720px; border-bottom: 1px solid var(--line, #e3e3e3); font-family: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif; } .ds-faq-item { border-top: 1px solid var(--line, #e3e3e3); } .ds-faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 56px; padding: 16px 0; cursor: pointer; list-style: none; } .ds-faq-item summary::-webkit-details-marker { display: none; } .ds-faq-q { font-size: 1.125rem; line-height: 24px; font-weight: 600; color: var(--ink, #0a0a0a); text-decoration-thickness: 1px; text-underline-offset: 0.3em; } .ds-faq-item summary:hover .ds-faq-q { text-decoration-line: underline; } .ds-faq-item summary:focus-visible { outline: 2px solid var(--signal, #fe0101); outline-offset: 3px; } .ds-faq-icon { width: 20px; height: 20px; flex: none; color: var(--ink, #0a0a0a); } .ds-faq-v { transform-box: fill-box; transform-origin: center; transition: rotate 200ms cubic-bezier(0.25, 1, 0.5, 1), opacity 200ms cubic-bezier(0.25, 1, 0.5, 1); } .ds-faq-item[open] .ds-faq-v { rotate: 90deg; opacity: 0; } .ds-faq-a { margin: 0; padding-bottom: 24px; max-width: 62ch; font-size: 1.0625rem; line-height: 1.7; color: var(--ink-soft, #3d3d3d); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cut Frame",
+    "overview": "The page is organised by the EioS logo: a thin black frame with one red bar set into a gap in its top edge. Every structural figure is a square black frame or rule on white. The only colour is that red bar, used as a mark and never as a surface. Type follows the book cover: Archivo Bold over Archivo Light. The result reads like a calm, serious instruction sheet, not a wellness landing page. It has generous white space, one column of thought at a time, and real objects (the book, the portrait, the logo) instead of decoration.\n\nDensity is low and the rhythm is even. Sections sit in a single 1140px container with fluid gutters. Wide screens split into two asymmetric columns, and phones stack heading → visual → copy. The one tinted surface is the light-grey access card, which is where the page leads. Inside it, the video stage is the one large black area.\n\nThis project uses the EioS brand, not New Edge. The agency's teal palette, violet gradients and rounded cards do not apply here. The direction contract and PRODUCT.md also reject soft gradients, smiling stock photography, testimonial carousels and AI-generated imagery.",
+    "keyCharacteristics": [
+      "White ground, #0A0A0A ink, square corners everywhere (radius 0).",
+      "One red signal (#FE0101), drawn as a 4–5px bar flush with a frame's top edge, never overshooting. At most one red action per screen.",
+      "2px ink frames for figures derived from the logo, 1px ink for controls and rules, 1px #E3E3E3 hairlines for dividers.",
+      "Archivo 700/300 headlines, Inter body, IBM Plex Mono only for data.",
+      "Flat surfaces. Only physical objects (the 3D book, the video tile) and the scrolled header cast shadows.",
+      "Motion is limited to the hero entrance, the step schema's reading head and a few state confirmations, all of which drop out under reduced motion.",
+      "All copy comes from `lib/content.ts` and renders through `WithBookTitle` / `RichText`."
+    ],
+    "rules": [
+      {
+        "name": "The One Red Rule",
+        "body": "Red is a mark, never an area. Each screen has at most one red action. While the red \"Unlock my video\" button is visible, the stepper's red bar is switched off (`showMark`). Focused fields keep an ink border, so the focus outline is the only red shape around them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red-Is-Never-Text Rule",
+        "body": "No text, icon or link is ever red. Errors use ink text, a line alert icon and `role=\"alert\"`, with a red border on the invalid field.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-New-Hues Rule",
+        "body": "Every neutral is a tint of ink. Gradients are allowed only where they do a job: the scrim under the video controls, and the hinge, sheen and page-edge shading that render the book as an object.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Weight Headline Rule",
+        "body": "The hero H1 is two lines at one size: Archivo Bold in ink over Archivo Light in soft ink. This echoes the cover's bold \"ANGST?\" over light \"UND WEG!\". The share card repeats the pattern, but no other on-page heading uses it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono-Means-Data Rule",
+        "body": "IBM Plex Mono is used only for codes, step numbers, years, counts and times. In mixed strings only the figure is mono: in \"14 steps · one fixed order\", only \"14 steps\" is mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The German-Title Rule",
+        "body": "The book title is always „Angst? Und weg!“ with German quotes, marked `lang=\"de\"`, and is never translated on the page. \"Barten-Renon\" never breaks at its hyphen. Both are handled by `WithBookTitle` / `RichText`, so all copy goes through them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Fixed Stage Rule",
+        "body": "Interactive blocks reserve their size before they get content.\n- The player is a fixed 16:9 from the server render.\n- Message slots reserve 2–3 lines.\n- The \"checking\" and \"accepted\" states share one geometry.\n- A pre-paint cookie hint (`data-access-hint`) gives returning readers that geometry immediately.\n\nLayout may move only in response to the reader's own action: on unlock, the player moves up.",
+        "section": "layout"
+      },
+      {
+        "name": "The Objects-Cast-Shadows Rule",
+        "body": "Only physical things (the book and the video tile) and the scrolled header have shadows. Cards, buttons, fields, menus, FAQ items and the stage stay flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Cut Frame Rule (signature)",
+        "body": "The red bar sits flush with the frame's top edge, inside a gap in the frame, and never overshoots it. The logo's 2px frame stops about 16 units either side of the bar. Cell 01 of the schema reproduces this with a 9px paper gap in its 2px frame. On filled shapes, the bar sits flush with the top edge:\n- On signal buttons, it sits over the first letter of the label (its left offset equals the button's inline padding), like the logo's i-bar over its stem. It is 12px tall on default and sm buttons and 17px on lg.\n- On the active stepper square, it sits 4px from the left and is 30% of the square's height.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Break-Out Rule",
+        "body": "The book is the only thing that leaves its frame. Its top ~15% rises above the 2px frame (frame width = 1.45 × book width). The mark cuts the frame and the object breaks out of it. Don't swap the two gestures.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Two-Line-Weights Rule",
+        "body": "Use 2px for frames that echo the logo and 1px for everything else. Never introduce a third ink weight.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** build every surface from `ink`, `paper` and the ink tints. Reserve `surface-muted` for a destination block like the access card.",
+      "**Do** mark the single primary action with the signal button, and turn off any other red mark while it is on screen.",
+      "**Do** place the red bar flush with the frame's top edge, 4–5px wide. On a 2px frame it goes in a gap. On buttons it sits over the label's first letter.",
+      "**Do** keep every corner square and use only the two ink line weights (2px for logo frames, 1px for controls and rules), with `line` hairlines for dividers.",
+      "**Do** keep touch targets at least 44px tall and labels always visible. Show errors as ink text with an icon and `role=\"alert\"`.",
+      "**Do** use the global focus mark everywhere: a 2px red outline at a 3px offset, with field borders staying ink.",
+      "**Do** reserve the final size of any block that changes state: the 16:9 stage, fixed message slots and shared skeletons.",
+      "**Do** put new sections in `page-container` with `section-y`, cap prose at 62ch, and stack heading → visual → copy on phones.",
+      "**Do** take all copy from `lib/content.ts`, render it through `WithBookTitle` / `RichText`, and merge classes through `cn()`.",
+      "**Do** open external links in a new tab with the new-tab indicator."
+    ],
+    "donts": [
+      "**Don't** set text, icons or links in red (#FE0101 is 4.02:1 on white), and don't use red as a fill area.",
+      "**Don't** put more than one red action on a screen, and don't turn a field border red on focus.",
+      "**Don't** add rounded corners, card shadows, glows or decorative gradients, or the New Edge teal and violet palette.",
+      "**Don't** let the red bar overshoot the frame. Only the book breaks out of its frame.",
+      "**Don't** use IBM Plex Mono for anything but codes, steps, years, counts and times.",
+      "**Don't** use the two-weight Bold/Light headline anywhere on the page except the hero.",
+      "**Don't** translate or break the German book title, or break \"Barten-Renon\" at its hyphen.",
+      "**Don't** use stock, staged or AI-generated imagery, testimonials or invented step names. Until print-quality files arrive, don't render a cover raster wider than 280px.",
+      "**Don't** ship hover-only or motion-only effects. Gate them behind a fine pointer and `prefers-reduced-motion`."
+    ]
+  }
+}

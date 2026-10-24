@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * EioS design tokens
+ * Brand book: black #0A0A0A, white #FFFFFF, red #FE0101 (accent only, never large areas).
+ * shadcn / 21st.dev components read the semantic variables below, so every
+ * imported element inherits the EioS look: square corners, black ink,
+ * thin black field borders and the red focus mark.
+ */
+:root {
+  color-scheme: light;
+
+  /* Brand primitives */
+  --ink: #0a0a0a;
+  --paper: #ffffff;
+  --signal: #fe0101;
+
+  /* Derived neutrals (tints of ink, no new hues) */
+  --ink-soft: #3d3d3d; /* secondary text, 11:1 on white */
+  --ink-muted: #5a5a5a; /* captions, 6.9:1 on white */
+  --surface-muted: #f4f4f4; /* light grey access card */
+  --line: #e3e3e3; /* hairline dividers */
+
+  /* shadcn semantic mapping */
+  --radius: 0rem;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--surface-muted);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--surface-muted);
+  --accent-foreground: var(--ink);
+  --destructive: var(--signal);
+  --border: var(--line);
+  --input: var(--ink);
+  --ring: var(--signal);
+
+  /* Layout */
+  --page-max: 1140px;
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 2rem);
+  --section-y: clamp(1.375rem, 0.8rem + 2.5vw, 3rem); /* briefing: ~72–100px between blocks desktop, 40–56px mobile */
+  --header-h: 4.5rem;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-paper: var(--paper);
+  --color-signal: var(--signal);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--line);
+
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+
+  /* Brand book typography: Archivo (headlines), Inter (body), IBM Plex Mono (data) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Type scale */
+  --text-display: clamp(2.05rem, min(1.2rem + 3.6vw, 5.2vw), 3.75rem); /* 5.2vw keeps the one-line hero headline inside its 7-column track from 1024px */
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.028em;
+  --text-h2: clamp(1.875rem, 1.35rem + 2vw, 2.75rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.022em;
+  --text-h3: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lead: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.7;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+  --text-data: 0.8125rem;
+  --text-data--line-height: 1.5;
+  --text-data--letter-spacing: 0.02em;
+  --text-data-lg: 1rem; /* larger data step, e.g. step-schema numerals */
+  --text-data-lg--line-height: 1;
+
+  --ease-out-expo: var(--ease-out-expo);
+  --ease-out-quart: var(--ease-out-quart);
+
+  --animate-rise: rise 0.9s var(--ease-out-expo) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Page width + rhythm utilities shared by every section */
+@utility page-container {
+  width: min(100% - 2 * var(--gutter), var(--page-max));
+  margin-inline: auto;
+}
+
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* Measure for running text */
+@utility measure {
+  max-width: 62ch;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Brand focus mark: red, offset, visible on white and on black */
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+
+  a,
+  button,
+  [role="button"],
+  summary,
+  label[for] {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
