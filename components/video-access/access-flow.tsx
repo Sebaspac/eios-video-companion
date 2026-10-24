@@ -45,6 +45,11 @@ type AccessFlowProps = {
   header: React.ReactNode;
 };
 
+/** Joins two sentences without doubling the punctuation of the first. */
+function sentences(first: string, second: string): string {
+  return /[.!?…]$/.test(first) ? `${first} ${second}` : `${first}. ${second}`;
+}
+
 function languageLabel(code: VideoLanguageCode): string {
   return VIDEO_LANGUAGES.find((entry) => entry.code === code)?.label ?? code;
 }
@@ -167,7 +172,10 @@ export function AccessFlow({ header }: AccessFlowProps) {
         // With a real file the select's own value readout and the player in the tab order suffice.
         if (announce && !result.source) {
           setAnnouncement(
-            `${content.access.stage.placeholderTitle(languageLabel(next))}. ${content.access.stage.placeholderNote}`,
+            sentences(
+              content.access.stage.placeholderTitle(languageLabel(next)),
+              content.access.stage.placeholderNote,
+            ),
           );
         }
       } catch {
@@ -340,6 +348,8 @@ export function AccessFlow({ header }: AccessFlowProps) {
       if (response.ok && result?.ok === true) outcome = "accepted";
       else if (response.status === 401) outcome = "not_recognised";
       else if (response.status === 400) outcome = "format";
+      else if (response.status === 429) outcome = "too_many";
+      // 503 (codes not configured), 413 and network errors share the generic message.
       else outcome = "server";
     } catch {
       outcome = "server";
@@ -364,7 +374,7 @@ export function AccessFlow({ header }: AccessFlowProps) {
     const preselected = applyInitialLanguage();
     setAnnouncement(
       preselected
-        ? `${content.access.code.accepted}. ${preselected}`
+        ? sentences(content.access.code.accepted, preselected)
         : content.access.code.announceAccepted,
     );
   };
@@ -408,7 +418,7 @@ export function AccessFlow({ header }: AccessFlowProps) {
       : video.status === "ready"
         ? video.source
           ? "video"
-          : "placeholder"
+          : "preparing"
         : video.status === "error"
           ? "error"
           : "loading";

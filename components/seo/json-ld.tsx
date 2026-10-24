@@ -26,7 +26,7 @@ function buildGraph() {
         name: site.company,
         alternateName: "EioS",
         url: site.links.official,
-        // Official profiles found by research (24 Oct 2026); confirm with EioS.
+        // Official EioS profiles (approved 24 Oct 2026).
         sameAs: [
           "https://www.youtube.com/@eios-therapy",
           "https://www.instagram.com/eios.therapy",
@@ -75,7 +75,7 @@ function buildGraph() {
         inLanguage: "de",
         image: `${siteUrl}/brand/cover-angst-und-weg.webp`,
         about: { "@id": ids.method },
-        // Current editions (BoD); confirm ISBNs with EioS.
+        // Current editions (BoD), approved 24 Oct 2026.
         workExample: [
           { "@type": "Book", bookFormat: "https://schema.org/Paperback", isbn: "9783758329777", inLanguage: "de" },
           { "@type": "Book", bookFormat: "https://schema.org/EBook", isbn: "9783759716231", inLanguage: "de" },

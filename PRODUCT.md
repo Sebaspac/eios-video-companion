@@ -32,9 +32,9 @@ EioS (Emotion Isolating Operative Suggestion Therapy) is a structured method wit
 ## Capabilities and Constraints
 
 - English copy from the briefing (V4, 13 Oct 2026) was the baseline; since 24 Oct 2026 all copy is rewritten for conversion/SEO in lib/content.ts (rationale: docs/COPY-STRATEGIE.md), keeping the briefing's approved phrases where possible.
-- Health-related statements must be approved by EioS before publication.
+- All copy, facts, links and assets were approved by EioS 1:1 on 2026-10-24; health-related changes need renewed approval.
 - No claim of video availability until files exist; use placeholders.
-- Official EioS website found by research (24 Oct 2026): https://eiostherapie.de/ (imprint, privacy, contact, method pages verified); set in lib/site.ts, to be confirmed by EioS.
+- Official EioS website found by research (24 Oct 2026): https://eiostherapie.de/ (imprint, privacy, contact, method pages verified); set in lib/site.ts, approved by EioS on 2026-10-24.
 - Domain, technical code validation and final video files are handled separately.
 
 ## Brand Commitments
@@ -49,11 +49,12 @@ EioS (Emotion Isolating Operative Suggestion Therapy) is a structured method wit
 ## Evidence on Hand
 
 - Brand book (EioS_Brand_Book.pptx): logo app-tile raster (447 px), portrait of Michael Barten-Renon (344×397, selection reference only), German and English book covers (178 px wide, low resolution, user chose to use the original raster until print files arrive), app photo (off-scope).
-- Biographical milestones approved by the user for the founder section (from the brand book): 2009 method developed, since 2013 training physicians, psychologists and educators, 2017 book published. Marked „zur Freigabe“ in the handover. A fourth row ("2026 · 150+ trained practitioners · book published in 15 languages", brand-book facts) was added in the conversion copy rewrite on 2026-10-24 and is pending EioS approval like the others.
+- Biographical milestones approved by the user for the founder section (from the brand book): 2009 method developed, since 2013 training physicians, psychologists and educators, 2017 book published. Approved by EioS on 2026-10-24. A fourth row ("2026 · 150+ trained practitioners · book published in 15 languages", brand-book facts) was added in the conversion copy rewrite on 2026-10-24 and was approved by EioS on 2026-10-24.
 - Official vector logo master: not supplied. Interim: a measured vector reconstruction of the brand-book raster (public/brand/eios-logo.svg, deviation ≈0.2 % of logo width), disclosed in the handover. Approved by the user on 2026-10-24 for use until EioS supplies the official master.
-- The brand-book portrait is a selection reference only; it is visibly tagged as pending approval while the page is in preview.
+- The brand-book portrait, the cover raster and the vector logo reconstruction are approved as final by EioS (2026-10-24).
 - Book editions found by research: German BoD 2024 (ISBN 9783758329777, e-book 9783759716231); English "Anxiety? Away with it!" (ISBN 9783759761040). No 2017 edition found (brand book says 2017), flagged for EioS.
-- Absent and never to be fabricated: testimonials, outcome statistics (incl. the official /eios-studie/ numbers), practice photos, video files, step names of the method.
+- Absent and never to be fabricated: testimonials, outcome statistics (incl. the official /eios-studie/ numbers), practice photos, step names of the method. Video files are pending delivery; the player says "being prepared" until then.
+- Live since 2026-10-24 at https://eios-video-companion.netlify.app; access codes via env ACCESS_CODES (set by the operator in Netlify).
 
 ## Product Principles
 

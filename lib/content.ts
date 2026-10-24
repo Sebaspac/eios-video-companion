@@ -7,8 +7,8 @@
  * live in docs/COPY-STRATEGIE.md.
  *
  * Voice (brand book): sober, evidence-close, no healing promises, no
- * exclamation marks, direct action language. Health-related statements must
- * be approved by EioS before publication.
+ * exclamation marks, direct action language. All copy approved by EioS on
+ * 24 Oct 2026; health-related changes need EioS approval again.
  */
 
 import { VIDEO_LANGUAGES } from "@/lib/site";
@@ -75,7 +75,7 @@ export const content = {
     body: "Michael Barten-Renon developed the EioS method and wrote „Angst? Und weg!“ to make it available to everyone. Through his clinical practice and his work training professionals, he has focused on explaining the method in a clear, structured way. In the companion video, he personally guides you through its principles and steps.",
     /**
      * From the EioS brand book („Unsere Geschichte“, „Brand Values“).
-     * Marked for EioS sign-off in the handover.
+     * Approved by EioS (24 Oct 2026).
      */
     milestones: [
       { year: "2009", text: "Develops the EioS method" },
@@ -87,7 +87,6 @@ export const content = {
     portraitAlt: "Portrait of Michael Barten-Renon",
     portraitName: "Michael Barten-Renon",
     portraitRole: "Developer of EioS · Author of „Angst? Und weg!“",
-    previewTag: "Reference image · final portrait pending approval",
   },
 
   book: {
@@ -118,6 +117,7 @@ export const content = {
         notRecognisedHelpLink: "Contact the EioS team",
         server: "Something went wrong on our side. Please try again in a moment.",
         expired: "Please enter the code from your book again.",
+        tooMany: "Too many attempts. Please wait a few minutes and try again.",
       },
       accepted: "Code accepted",
       acceptedSaved: "Saved in this browser.",
@@ -136,8 +136,8 @@ export const content = {
     stage: {
       locked: "Unlock with the code from your book",
       chooseLanguage: "Choose your language to start",
-      placeholderTitle: (language: string) => `Video placeholder · ${language}`,
-      placeholderNote: "The final video file will appear here.",
+      placeholderTitle: (language: string) => `The ${language} video is being prepared.`,
+      placeholderNote: "Please check back soon.",
       retry: "Try again",
     },
     returnNote: "Once unlocked, your access is saved in this browser (unless you clear its data), so you can come back to the video later.",

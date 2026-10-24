@@ -73,7 +73,12 @@ export function isVideoLanguageCode(value: unknown): value is VideoLanguageCode 
 /** POST /api/access body */
 export type AccessRequest = { code: string };
 
-export type AccessFailureReason = "format" | "not_recognised" | "too_large";
+export type AccessFailureReason =
+  | "format"
+  | "not_recognised"
+  | "too_large"
+  | "too_many_attempts"
+  | "unavailable";
 
 /** POST /api/access response */
 export type AccessResult =

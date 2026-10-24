@@ -37,12 +37,6 @@ export function Founder() {
               sizes="(min-width: 480px) 440px, calc(100vw - 2.5rem)"
               className="object-cover grayscale"
             />
-            {site.isPreview ? (
-              // The brand-book portrait is a selection reference only.
-              <span className="absolute right-3 bottom-3 left-3 w-fit border border-ink bg-paper px-2.5 py-1 text-caption leading-snug font-medium text-balance text-ink">
-                <WithBookTitle text={founder.previewTag} />
-              </span>
-            ) : null}
           </div>
           <figcaption className="mt-4 border-t border-ink pt-3">
             <span className="block font-medium text-ink">

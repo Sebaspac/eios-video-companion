@@ -2,7 +2,7 @@
 
 Landing page for readers of „Angst? Und weg!“ by Michael Barten-Renon. Readers arrive via the QR code in the book. The page explains EioS and Michael. Readers then unlock the companion video with the access code from their book, choose one of 13 languages and are pointed onward to the official EioS website.
 
-Status: **first draft for client review** (preview mode, `noindex`). The open points for the client are in [UEBERGABE.md](UEBERGABE.md).
+Status: **approved by EioS 1:1 and live** at https://eios-video-companion.netlify.app. The operator guide (access codes, videos, privacy) is in [UEBERGABE.md](UEBERGABE.md).
 
 ## Quick start
 
@@ -45,7 +45,7 @@ Requires Node.js 20+ (built and tested with Node 22, Next.js 16.4, React 19.3).
 
 ## Hosting (Netlify)
 
-- Project: `eios-video-companion` (team NEWEDGE). URL: https://eios-video-companion.netlify.app (preview mode, `noindex`). Dashboard: https://app.netlify.com/projects/eios-video-companion
+- Project: `eios-video-companion` (team NEWEDGE). URL: https://eios-video-companion.netlify.app (live mode, indexable). Dashboard: https://app.netlify.com/projects/eios-video-companion
 - `netlify.toml` builds with `npm run build` and publishes `.next` on Node 22. The Next.js runtime `@netlify/plugin-nextjs` is listed explicitly. Without it, uploads deploy no functions, and `/api/access` and `/api/video` would not work.
 - Access is controlled in Netlify under Project configuration → General → Visitor access (team login or password).
 - Launch: set the environment variables `SITE_PREVIEW=false` and `SITE_URL=https://<final-domain>` in Netlify and redeploy. Netlify provides `URL` automatically as a fallback for canonical and Open Graph URLs.
@@ -88,8 +88,17 @@ The gate is enforced on the server. Video URLs never reach the browser until a c
 | `DELETE /api/access` | none | `200 {unlocked:false}`, clears the cookie („Use a different code“) |
 | `GET /api/video?lang=xx` | cookie | `200 {ok:true, source: VideoSource \| null}` · `401 {reason:"locked"}` · `400 {reason:"unknown_language"}` |
 
-- **Demo validation:** every well-formed code is accepted except `0000-0000-0000`, which shows the error state. The cookie value is a fixed demo value.
-- **Before launch:** replace the demo check with the real licence or code service, issue a signed, expiring token instead of the demo cookie value, and add rate limiting per IP and per code. The response contract stays as it is.
+- **Validation:** a code is accepted only if it is in the server-only env var `ACCESS_CODES`, which takes comma- or newline-separated codes. If the variable is missing, the API fails closed with `503 {reason:"unavailable"}`.
+- **Session:** the `eios_access` cookie is an HMAC-SHA256-signed token with an expiry of 180 days.
+  - The key comes from `ACCESS_TOKEN_SECRET` if set. Otherwise it is derived from `ACCESS_CODES`, so changing the codes invalidates old sessions.
+  - Signature and expiry are checked on every request.
+- **Rate limit:** a best-effort limit per function instance on `POST /api/access` answers `429 {reason:"too_many_attempts"}`.
+- **Local test:**
+
+  ```bash
+  ACCESS_CODES=ABCD-EFGH-1234 npm run build
+  ACCESS_CODES=ABCD-EFGH-1234 npm run start
+  ```
 - `localStorage` only remembers the chosen language (`eios-companion:v1`), never the unlock.
 - Set `SITE_URL` in the hosting environment. It is used for absolute OG and canonical URLs.
 

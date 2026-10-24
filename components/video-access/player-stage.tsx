@@ -22,7 +22,7 @@ export type StageState =
   | "locked"
   | "choose"
   | "loading"
-  | "placeholder"
+  | "preparing"
   | "error"
   | "video";
 
@@ -37,24 +37,6 @@ type PlayerStageProps = {
 const FADE = "transition-opacity duration-500 ease-out-expo";
 
 const copy = content.access.stage;
-
-// Split the central template around the language so the endonym keeps its own lang/dir markup.
-const PLACEHOLDER_MARK = "\u0000";
-const [placeholderBefore = "", placeholderAfter = ""] =
-  copy.placeholderTitle(PLACEHOLDER_MARK).split(PLACEHOLDER_MARK);
-
-function LanguageName({ language }: { language: VideoLanguage }) {
-  if (language.native === language.label) return <>{language.label}</>;
-  return (
-    <>
-      {language.label} (
-      <span lang={language.code} dir={"dir" in language ? language.dir : undefined}>
-        {language.native}
-      </span>
-      )
-    </>
-  );
-}
 
 /** One message in the poster's stacked message area; only the active one is visible and exposed. */
 function PosterMessage({
@@ -134,17 +116,15 @@ export function PlayerStage({
               </p>
             </PosterMessage>
 
+            {/* The chosen language's file is not published yet: a calm notice in the same poster. */}
             {language && (
               <PosterMessage
                 key={language.code}
-                active={stage === "placeholder"}
-                data-placeholder={stage === "placeholder" ? "video" : undefined}
+                active={stage === "preparing"}
                 className="gap-1 sm:gap-2"
               >
                 <p className="text-caption font-medium text-paper sm:text-body">
-                  {placeholderBefore}
-                  <LanguageName language={language} />
-                  {placeholderAfter}
+                  <RichText text={copy.placeholderTitle(language.label)} />
                 </p>
                 <p className="text-data text-paper/70 sm:text-caption">
                   <RichText text={copy.placeholderNote} />

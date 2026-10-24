@@ -1,24 +1,24 @@
 /*
  * /api/access: book-code check and access session.
  *
- * DEMO VALIDATION — replace the code check with the real licence/code
- * service and the cookie value with a signed token (see lib/access-cookie.ts);
- * keep this response contract:
+ * Environment (server-only, set in Netlify → Site configuration → Environment variables):
+ *   ACCESS_CODES          required. Valid book codes, comma- and/or newline-separated,
+ *                         any case, with or without hyphens. Missing/empty → POST answers 503.
+ *   ACCESS_TOKEN_SECRET   optional. HMAC key for the access cookie. Without it the key is
+ *                         derived from ACCESS_CODES, so changing the codes ends all sessions.
  *
+ * Contract:
  *   POST   body { code: string }, max 1 KB
- *          200 { ok: true }                             accepted, sets httpOnly cookie `eios_access`
- *                                                       (+ layout-only hint cookie `eios_access_hint`)
- *          400 { ok: false, reason: "format" }          not XXXX-XXXX-XXXX / 12 letters+digits, or bad JSON
- *          401 { ok: false, reason: "not_recognised" }  well-formed but unknown
- *          413 { ok: false, reason: "too_large" }       body over 1 KB
- *   GET    200 { unlocked: boolean }                    from the cookie; re-syncs the hint cookie
- *   DELETE 200 { unlocked: false }                      clears both cookies ("Use a different code")
- *
- * Demo rule: every well-formed code is accepted except "0000-0000-0000",
- * which is rejected so reviewers can see the error state.
- *
- * The real service also needs rate limiting (per IP and per code), since a
- * 12-character code space can otherwise be probed.
+ *          200 { ok: true }                                accepted; sets the signed httpOnly cookie
+ *                                                          `eios_access` (180 days) and the layout-only
+ *                                                          hint cookie `eios_access_hint`
+ *          400 { ok: false, reason: "format" }             not XXXX-XXXX-XXXX / 12 letters+digits, or bad JSON
+ *          401 { ok: false, reason: "not_recognised" }     well-formed but not in ACCESS_CODES
+ *          413 { ok: false, reason: "too_large" }          body over 1 KB
+ *          429 { ok: false, reason: "too_many_attempts" }  10 failed codes per IP in 10 minutes (Retry-After)
+ *          503 { ok: false, reason: "unavailable" }        ACCESS_CODES not configured (fails closed)
+ *   GET    200 { unlocked: boolean }                       cookie signature + expiry verified; re-syncs the hint
+ *   DELETE 200 { unlocked: false }                         clears both cookies ("Use a different code")
  */
 
 import { NextResponse, type NextRequest } from "next/server";
@@ -29,20 +29,24 @@ import {
   revokeAccess,
   syncAccessHint,
 } from "@/lib/access-cookie";
+import { getAccessCodeConfig, isKnownAccessCode } from "@/lib/access-codes";
 import {
   parseAccessCode,
   type AccessResult,
   type AccessStatus,
 } from "@/lib/access";
+import { clientKey, recordFailure, retryAfterSeconds } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
-const DEMO_REJECTED_CODE = "0000-0000-0000";
 const MAX_BODY_BYTES = 1024;
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
-function result(body: AccessResult, status: number) {
-  return NextResponse.json<AccessResult>(body, { status, headers: NO_STORE });
+function result(body: AccessResult, status: number, headers?: Record<string, string>) {
+  return NextResponse.json<AccessResult>(body, {
+    status,
+    headers: { ...NO_STORE, ...headers },
+  });
 }
 
 function status(unlocked: boolean) {
@@ -82,6 +86,20 @@ async function readBodyCapped(
 }
 
 export async function POST(request: NextRequest) {
+  const config = await getAccessCodeConfig();
+  if (!config) {
+    console.error("ACCESS_CODES is not configured");
+    return result({ ok: false, reason: "unavailable" }, 503);
+  }
+
+  const client = clientKey(request);
+  const wait = retryAfterSeconds(client);
+  if (wait > 0) {
+    return result({ ok: false, reason: "too_many_attempts" }, 429, {
+      "Retry-After": String(wait),
+    });
+  }
+
   const text = await readBodyCapped(request, MAX_BODY_BYTES);
   if (text === null) {
     return result({ ok: false, reason: "too_large" }, 413);
@@ -103,18 +121,23 @@ export async function POST(request: NextRequest) {
     return result({ ok: false, reason: "format" }, 400);
   }
 
-  if (code === DEMO_REJECTED_CODE) {
+  if (!(await isKnownAccessCode(code, config))) {
+    recordFailure(client);
     return result({ ok: false, reason: "not_recognised" }, 401);
   }
 
   const response = result({ ok: true }, 200);
-  grantAccess(response);
+  if (!(await grantAccess(response))) {
+    console.error("ACCESS_CODES is not configured");
+    return result({ ok: false, reason: "unavailable" }, 503);
+  }
   return response;
 }
 
-export function GET(request: NextRequest) {
-  const response = status(hasAccess(request));
-  syncAccessHint(request, response);
+export async function GET(request: NextRequest) {
+  const unlocked = await hasAccess(request);
+  const response = status(unlocked);
+  syncAccessHint(request, response, unlocked);
   return response;
 }
 

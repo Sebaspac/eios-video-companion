@@ -1,11 +1,10 @@
 /**
  * Central site configuration.
  *
- * Everything the client still has to confirm lives here, so launching
- * the page means editing this one file:
+ * Public configuration in one place:
  *  - official EioS URLs (website, imprint, privacy, contact)
- *  - the video file per language (kept server-only in lib/video-sources.ts)
- *  - whether the page is still a non-indexed preview
+ *  - the video file per language lives server-only in lib/video-sources.ts
+ *  - preview vs. live mode (env SITE_PREVIEW) and the origin (env SITE_URL)
  */
 
 /**
@@ -19,7 +18,7 @@ export const site = {
   name: "EioS Video Companion",
   bookTitle: "Angst? Und weg!",
   author: "Michael Barten-Renon",
-  /** Legal entity as named in the EioS brand book (closing slide). Confirm against the imprint before launch. */
+  /** Legal entity as named in the EioS brand book (approved). */
   company: "EioS Therapiezentren GmbH",
   description:
     "Your book includes a companion video with step-by-step explanations by Michael Barten-Renon. Enter the access code from your book, choose your language and watch.",
@@ -32,9 +31,8 @@ export const site = {
   isPreview: process.env.SITE_PREVIEW !== "false",
 
   /**
-   * Official EioS pages, found by research on 24 Oct 2026 (eios-therapy.com
-   * redirects here; all four return 200). To be confirmed by EioS.
-   * Note: the privacy policy must also cover this page's access cookie.
+   * Official EioS pages (approved 24 Oct 2026).
+   * The privacy policy must also cover this page's access cookie.
    */
   links: {
     official: "https://eiostherapie.de/",

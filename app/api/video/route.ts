@@ -1,10 +1,10 @@
 /*
- * /api/video: hands out one video source at a time, only behind the access
- * cookie set by POST /api/access. The URL list itself stays server-side
- * (lib/video-sources.ts).
+ * /api/video: hands out one video source at a time, only behind the signed
+ * access cookie set by POST /api/access (signature and expiry verified on
+ * every request). The URL list itself stays server-side (lib/video-sources.ts).
  *
  *   GET ?lang=xx
- *     200 { ok: true, source: VideoSource | null }   null = file not delivered yet
+ *     200 { ok: true, source: VideoSource | null }   null = file for this language not published yet
  *     400 { ok: false, reason: "unknown_language" }  lang is not one of the 13 codes
  *     401 { ok: false, reason: "locked" }            no valid access cookie
  *
@@ -26,8 +26,8 @@ function respond(body: VideoResult, status: number) {
   return NextResponse.json<VideoResult>(body, { status, headers: NO_STORE });
 }
 
-export function GET(request: NextRequest) {
-  if (!hasAccess(request)) {
+export async function GET(request: NextRequest) {
+  if (!(await hasAccess(request))) {
     return respond({ ok: false, reason: "locked" }, 401);
   }
 

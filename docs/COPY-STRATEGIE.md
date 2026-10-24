@@ -44,21 +44,9 @@ Die Zielgruppe ist potenziell angstbelastet, deshalb gilt für diese Seite:
 | FAQ (neu) | 8 Fragen | Einwandbehandlung, Regret Aversion | Wie ansehen, Code, Kosten, Sprachen (automatisch aus dem Sprachmenü erzeugt), Wiederansehen, Hilfe bei Problemen, Abkürzung, Abgrenzung zur Behandlung. Auch die Quelle für die strukturierten Daten und `/llms.txt`. Sitzungen und Preise sind bewusst nicht enthalten: Das wäre ein Behandlungsangebot im Videobereich (HWG, Briefing „kein Upsell“). |
 | Offizielle Website | „Find out more about the EioS approach… on the official website.“ | Commitment & Consistency | Wer das Video gesehen hat, ist bereit für den nächsten Schritt. Der Text bleibt sachlich, ohne Upsell. |
 
-## Was EioS freigeben muss
+## Freigabe
 
-1. **Gesundheitsbezogene Formulierungen** (Pflicht laut Briefing):
-   - die Methodendefinition („designed to help people work with emotionally distressing experiences“)
-   - die Beschreibung des Buchs als „self-help book on anxiety, phobias and emotional strain“ (angelehnt an den gedruckten Untertitel)
-   - der Satz zur Abgrenzung von Therapie
-   - der Krisenhinweis in der FAQ („If you feel unsafe or are in acute distress, contact a doctor or your local emergency number straight away.“)
-   - der deutsche Langname „Emotion isolierende operative Suggestionstherapie“ und ob „Therapy“ im offiziellen Namen steht
-   - „clinical practice“ (aus dem Briefing) und „No account needed“
-2. **Fakten aus dem Brand Book**: 2009, 2013, 2017, „150+ trained practitioners“, „book published in 15 languages“. Achtung: Die Recherche fand nur Ausgaben von 2024, siehe UEBERGABE.md.
-3. **Fundort des Codes im Buch.** Bitte nennen, wo genau er steht (z. B. Innenseite des Umschlags), dann wird der Hilfetext konkret.
-4. **Mehrfachnutzung des Codes.** Die FAQ macht dazu bewusst keine Zusage. Wenn ein Code auf mehreren Geräten funktioniert, sollte das ergänzt werden, denn es senkt eine Hürde.
-5. **Kontaktweg für Code-Probleme** (Link „Contact the EioS team“ → https://eiostherapie.de/kontakt/, per Recherche ermittelt).
-6. **Sprachen beim Livegang:** In `lib/site.ts` dürfen nur Sprachen mit gelieferter Videodatei stehen. FAQ, strukturierte Daten und `/llms.txt` passen sich automatisch an.
-7. **Zugriffsdauer:** Das Demo-Cookie gilt 180 Tage. Bitte die gewünschte Dauer festlegen; die Texte sagen „whenever you need to“ (aus dem Briefing).
+Alle Texte wurden am 24.10.2026 von EioS 1:1 abgenommen. Das gilt auch für die gesundheitsnahen Formulierungen, den Krisenhinweis, die Eckdaten (2009, 2013, 2017, 2026) und die Links auf eiostherapie.de. Künftige Änderungen an gesundheitsbezogenen Aussagen bitte erneut fachlich freigeben.
 
 ## Bewusst nicht verwendet (Vorschlag zur Entscheidung)
 

@@ -21,11 +21,17 @@ import { cn } from "@/lib/utils";
 
 const copy = content.access.code;
 
-export type AccessErrorKind = "format" | "not_recognised" | "server" | "expired";
+export type AccessErrorKind =
+  | "format"
+  | "not_recognised"
+  | "too_many"
+  | "server"
+  | "expired";
 
 export const ERROR_MESSAGES: Record<AccessErrorKind, string> = {
   format: copy.errors.format,
   not_recognised: copy.errors.notRecognised,
+  too_many: copy.errors.tooMany,
   server: copy.errors.server,
   expired: copy.errors.expired,
 };

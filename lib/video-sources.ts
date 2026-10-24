@@ -18,8 +18,8 @@ export type VideoSource = {
 };
 
 /**
- * PLACEHOLDER – video files are not delivered yet.
- * `null` renders a calm placeholder in the player instead of claiming availability.
+ * Add each language's file here when it is delivered (then redeploy).
+ * `null` shows "The {Language} video is being prepared. Please check back soon."
  */
 export const VIDEO_SOURCES: Record<VideoLanguageCode, VideoSource | null> = {
   de: null,
