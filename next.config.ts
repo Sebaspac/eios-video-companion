@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 // A launch build without its final origin would ship canonical and Open Graph
 // URLs pointing at localhost. Fail early instead.
-if (process.env.SITE_PREVIEW === "false" && !process.env.SITE_URL) {
+if (process.env.SITE_PREVIEW === "false" && !process.env.SITE_URL && !process.env.URL) {
   throw new Error(
     "SITE_URL must be set (e.g. https://video.eios.example) when building with SITE_PREVIEW=false.",
   );

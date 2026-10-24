@@ -57,9 +57,9 @@ export const viewport: Viewport = {
 };
 
 /*
- * Direction contract (impeccable). Emitted as an HTML comment only while
- * the page is a preview, so the design review can audit the render against
- * it; it never ships to visitors after launch (see DESIGN.md).
+ * Direction contract (impeccable). Internal design notes: emitted as an HTML
+ * comment only when SITE_DESIGN_CONTRACT=true (local design reviews), never
+ * on a public deploy (see DESIGN.md).
  */
 const DIRECTION_CONTRACT = `<!--
 THESIS: An explanation-first companion page organised by the EioS logo's own grammar, a thin black frame broken by one red mark; it refuses the wellness-landing default of soft gradients, smiling stock and testimonial carousels.
@@ -79,7 +79,7 @@ export default function RootLayout({
       className={`${archivo.variable} ${inter.variable} ${plexMono.variable}`}
     >
       <body>
-        {site.isPreview && (
+        {process.env.SITE_DESIGN_CONTRACT === "true" && (
           <div hidden dangerouslySetInnerHTML={{ __html: DIRECTION_CONTRACT }} />
         )}
         <a

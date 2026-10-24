@@ -10,9 +10,10 @@
 
 /**
  * Absolute origin of this page (canonical, Open Graph, sitemap, JSON-LD).
- * Set SITE_URL in the hosting environment, e.g. https://video.eios.example
+ * SITE_URL wins (final domain); on Netlify the build provides URL (the
+ * project's main URL) as a fallback; locally it is localhost.
  */
-export const siteUrl = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+export const siteUrl = (process.env.SITE_URL ?? process.env.URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 export const site = {
   name: "EioS Video Companion",

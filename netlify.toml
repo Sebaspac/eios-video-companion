@@ -1,0 +1,13 @@
+# Netlify build settings. The Next.js runtime (@netlify/plugin-nextjs) is
+# added automatically; route handlers (/api/access, /api/video) run as
+# Netlify Functions.
+#
+# Preview (default): noindex, robots.txt disallows all.
+# Launch: set SITE_PREVIEW=false and SITE_URL=https://<final-domain> as
+# environment variables in the Netlify UI, then redeploy.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
