@@ -43,6 +43,13 @@ Requires Node.js 20+ (built and tested with Node 22, Next.js 16.4, React 19.3).
 | `site.isPreview` | Driven by the env var `SITE_PREVIEW` | Preview by default. Launch: build with `SITE_PREVIEW=false` |
 | `site.aiCrawlers.allowTraining` | Whether AI training crawlers may read the page | `false`, mirroring eiostherapie.de |
 
+## Hosting (Netlify)
+
+- Project: `eios-video-companion` (team NEWEDGE). URL: https://eios-video-companion.netlify.app (preview mode, `noindex`). Dashboard: https://app.netlify.com/projects/eios-video-companion
+- `netlify.toml` builds with `npm run build` and publishes `.next` on Node 22. The Next.js runtime `@netlify/plugin-nextjs` is listed explicitly. Without it, uploads deploy no functions, and `/api/access` and `/api/video` would not work.
+- Access is controlled in Netlify under Project configuration → General → Visitor access (team login or password).
+- Launch: set the environment variables `SITE_PREVIEW=false` and `SITE_URL=https://<final-domain>` in Netlify and redeploy. Netlify provides `URL` automatically as a fallback for canonical and Open Graph URLs.
+
 ## SEO and AI search
 
 **Launch build**

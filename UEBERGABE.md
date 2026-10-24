@@ -94,6 +94,14 @@ Die Seite bleibt bewusst **nur auf Englisch** (Entscheidung der Agentur vom 24.1
 
 Keine Verkaufsseite, kein zweiter Checkout, kein Upsell im Videobereich. Keine Stock- oder KI-Bilder, keine erfundenen Erfahrungsberichte, keine Wirksamkeitsversprechen, keine Social Icons.
 
+## Vorschau-Link
+
+**https://eios-video-companion.netlify.app**
+
+- Die Seite ist passwortgeschützt; das Passwort erhalten Sie von New Edge Brand.
+- Sie läuft im Vorschau-Modus und wird nicht von Suchmaschinen indexiert.
+- Den Video-Zugang testen Sie mit den Demo-Codes oben.
+
 ## Technischer Hinweis
 
 Die Seite läuft aktuell im Vorschau-Modus und wird nicht von Suchmaschinen indexiert. Für den Livegang wird mit `SITE_PREVIEW=false` und der finalen Domain in `SITE_URL` gebaut (siehe README.md). Domain, Hosting und die echte Code-Prüfung folgen getrennt.
