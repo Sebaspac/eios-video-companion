@@ -5,26 +5,21 @@ import dynamic from "next/dynamic";
 import type * as React from "react";
 
 import { RichText } from "@/components/brand/book-title";
-import { Logo } from "@/components/brand/Logo";
+import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { content } from "@/lib/content";
 import type { VideoLanguage } from "@/lib/site";
 import type { VideoSource } from "@/lib/video-sources";
 import { cn } from "@/lib/utils";
 
-// The real player (and its slider/controls code) only loads once a file exists.
+// Load the player bundle only when there is a file to play.
 const CompanionPlayer = dynamic(
   () => import("./companion-player").then((mod) => mod.CompanionPlayer),
   { ssr: false },
 );
 
 export type StageState =
-  | "locked"
-  | "choose"
-  | "loading"
-  | "preparing"
-  | "error"
-  | "video";
+  "locked" | "choose" | "loading" | "preparing" | "error" | "video";
 
 type PlayerStageProps = {
   stage: StageState;
@@ -38,7 +33,6 @@ const FADE = "transition-opacity duration-500 ease-out-expo";
 
 const copy = content.access.stage;
 
-/** One message in the poster's stacked message area; only the active one is visible and exposed. */
 function PosterMessage({
   active,
   className,
@@ -62,14 +56,7 @@ function PosterMessage({
   );
 }
 
-/**
- * The fixed 16:9 stage. It renders at full size from the server on, and
- * only its content changes, so no state (or a restored session) moves the page.
- * Every non-playing state shares one light poster (paper with a faint teal
- * wash, 24px corners, soft lift): the logo and one message below it whose area
- * has a fixed height, so the logo never shifts between states. Only a playing
- * video turns the stage deep teal. No inner frame: space carries the composition.
- */
+/** Fixed 16:9 stage, full size from the server on, so no state change or restore moves the page. */
 export function PlayerStage({
   stage,
   language,
@@ -83,7 +70,9 @@ export function PlayerStage({
     <div
       className={cn(
         "relative isolate aspect-video w-full overflow-hidden rounded-xl shadow-lift transition-colors duration-500 ease-out-expo",
-        showPoster ? "bg-paper text-ink ring-1 ring-line" : "bg-teal-deep text-paper",
+        showPoster
+          ? "bg-paper text-ink ring-1 ring-line"
+          : "bg-teal-deep text-paper",
       )}
     >
       <div
@@ -111,7 +100,11 @@ export function PlayerStage({
               className="text-caption text-ink-soft sm:text-body"
             >
               <span className="flex size-10 items-center justify-center rounded-full bg-teal-soft sm:size-12">
-                <Lock aria-hidden="true" strokeWidth={1.5} className="size-4 text-teal-strong sm:size-5" />
+                <Lock
+                  aria-hidden="true"
+                  strokeWidth={1.5}
+                  className="size-4 text-teal-strong sm:size-5"
+                />
               </span>
               <p>
                 <RichText text={copy.locked} />
@@ -127,7 +120,7 @@ export function PlayerStage({
               </p>
             </PosterMessage>
 
-            {/* The chosen language's file is not published yet: a calm notice in the same poster. */}
+            {/* "preparing": the chosen language has no published file yet. */}
             {language && (
               <PosterMessage
                 key={language.code}

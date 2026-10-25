@@ -1,40 +1,29 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/*
- * EioS design tokens (v2, 24 Oct 2026: elegant/light revision)
- * Brand: ink #0A0A0A on white; teal #0ECFBF (the EioS app colour) is the
- * accent; red #FE0101 lives only in the logo and in error states.
- * shadcn / 21st.dev components read the semantic variables below, so every
- * imported element inherits the look: soft radii, teal-tinted surfaces,
- * cool hairlines and a deep-teal focus ring.
- */
 :root {
   color-scheme: light;
 
-  /* Brand primitives */
   --ink: #0a0a0a;
   --paper: #ffffff;
-  --signal: #fe0101;
+  --signal: #fe0101; /* Logo and error states only */
 
-  /* Accent family, derived from the app teal #0ECFBF */
-  --teal: #0ecfbf; /* fills, lines, marks; on dark grounds; never as text on white (1.96:1) */
-  --teal-strong: #08776f; /* links, focus, icons and text on light grounds (5.4:1 on white) */
-  --teal-deep: #0b3b38; /* deep surfaces such as the video stage (white text 12:1) */
-  --teal-soft: #e6f8f6; /* calm tinted surfaces (replaces grey) */
-  --teal-tint: #c9f0eb; /* hover / selected rows on soft surfaces */
+  --teal: #0ecfbf; /* Not for text on white (1.96:1) */
+  --teal-strong: #08776f; /* Text, links and focus on light grounds (5.4:1 on white) */
+  --teal-deep: #0b3b38; /* 12:1 with white text */
+  --teal-soft: #e6f8f6;
+  --teal-tint: #c9f0eb;
 
-  /* Neutrals */
-  --ink-soft: #3d3d3d; /* secondary text, 11:1 on white, 10:1 on teal-soft */
-  --ink-muted: #5a5a5a; /* captions, 6.9:1 on white, 6.4:1 on teal-soft */
+  --ink-soft: #3d3d3d;
+  --ink-muted: #5a5a5a;
   --surface-muted: var(--teal-soft);
-  --line: #dde7e6; /* cool hairline dividers */
-  --line-strong: #c3d1cf; /* rings on circles, outline buttons, disabled fields */
-  --line-field: #7a8e8b; /* field boundaries: 3.5:1 on white, 3.2:1 on teal-soft (WCAG 1.4.11) */
+  --line: #dde7e6;
+  --line-strong: #c3d1cf;
+  --line-field: #7a8e8b; /* 3.5:1 on white, 3.2:1 on teal-soft (WCAG 1.4.11 needs 3:1) */
 
-  /* shadcn semantic mapping */
-  --radius: 0.75rem; /* controls: buttons, inputs, select */
-  --radius-surface: 1.5rem; /* panels, media, cards */
+  /* Read by the shadcn components */
+  --radius: 0.75rem;
+  --radius-surface: 1.5rem;
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--paper);
@@ -54,13 +43,11 @@
   --input: var(--line-field);
   --ring: var(--teal-strong);
 
-  /* Layout */
   --page-max: 1140px;
   --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 2rem);
-  --section-y: clamp(1.375rem, 0.8rem + 2.5vw, 3rem); /* briefing: ~72–100px between blocks desktop, 40–56px mobile */
+  --section-y: clamp(1.375rem, 0.8rem + 2.5vw, 3rem);
   --header-h: 4.5rem;
 
-  /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -106,17 +93,18 @@
   --radius-xl: var(--radius-surface);
   --radius-2xl: 2rem;
 
-  /* One elevation scale, teal-tinted and offset: only lifted objects cast shadows. */
-  --shadow-soft: 0 1px 2px rgba(11, 59, 56, 0.05), 0 12px 28px -16px rgba(11, 59, 56, 0.28); /* dropdowns, header on scroll */
-  --shadow-lift: 0 1px 2px rgba(11, 59, 56, 0.06), 0 24px 48px -24px rgba(11, 59, 56, 0.3); /* book, video tile, player */
+  --shadow-soft:
+    0 1px 2px rgba(11, 59, 56, 0.05), 0 12px 28px -16px rgba(11, 59, 56, 0.28);
+  --shadow-lift:
+    0 1px 2px rgba(11, 59, 56, 0.06), 0 24px 48px -24px rgba(11, 59, 56, 0.3);
 
-  /* Brand book typography: Archivo (headlines), Inter (body), IBM Plex Mono (data) */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display:
+    var(--font-archivo), var(--font-inter), ui-sans-serif, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 
-  /* Type scale */
-  --text-display: clamp(2rem, min(1.1rem + 3.2vw, 4.6vw), 3.25rem); /* lighter, calmer hero; still one line in its column from 1024px */
+  /* min() keeps the hero title on one line in its column from 1024px */
+  --text-display: clamp(2rem, min(1.1rem + 3.2vw, 4.6vw), 3.25rem);
   --text-display--line-height: 1.08;
   --text-display--letter-spacing: -0.022em;
   --text-h2: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem);
@@ -134,7 +122,7 @@
   --text-data: 0.8125rem;
   --text-data--line-height: 1.5;
   --text-data--letter-spacing: 0.02em;
-  --text-data-lg: 1rem; /* larger data step, e.g. step-schema numerals */
+  --text-data-lg: 1rem;
   --text-data-lg--line-height: 1;
 
   --ease-out-expo: var(--ease-out-expo);
@@ -154,7 +142,6 @@
   }
 }
 
-/* Page width + rhythm utilities shared by every section */
 @utility page-container {
   width: min(100% - 2 * var(--gutter), var(--page-max));
   margin-inline: auto;
@@ -164,7 +151,6 @@
   padding-block: var(--section-y);
 }
 
-/* Measure for running text */
 @utility measure {
   max-width: 62ch;
 }
@@ -205,7 +191,6 @@
     color: var(--ink);
   }
 
-  /* Focus: deep teal ring, offset, 5.4:1 on white, visible on teal-soft and on dark stages */
   :focus-visible {
     outline: 2px solid var(--teal-strong);
     outline-offset: 3px;

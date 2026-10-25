@@ -6,12 +6,7 @@ import { site } from "@/lib/site";
 
 const copy = content.explore;
 
-/*
- * Quiet closing panel on teal-soft: heading and sentence on the left, the
- * button on the right, centred vertically (lg+); stacked below, with a
- * full-width button on phones. No logo here: the footer's follows. No bottom
- * padding: the footer's top padding sets the gap below the panel.
- */
+// No bottom padding: the footer's top padding sets the gap below the panel.
 export function ExploreFurther() {
   return (
     <section
@@ -30,7 +25,7 @@ export function ExploreFurther() {
             </p>
           </div>
 
-          {/* Full width and allowed to wrap on phones, so 320px never scrolls sideways */}
+          {/* Allowed to wrap on phones so the label never overflows at 320px. */}
           <Button
             asChild
             className="w-full text-center max-sm:h-auto max-sm:min-h-11 max-sm:py-3 max-sm:whitespace-normal sm:w-auto"

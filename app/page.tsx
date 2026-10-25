@@ -9,12 +9,6 @@ import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { SiteHeader } from "@/components/site-header";
 
-/**
- * Page logic per briefing V4:
- * Header → Hero → What is EioS? → Meet Michael → About the book & video
- * → Video access / language selection → FAQ (added for conversion + search)
- * → Further information → Footer
- */
 export default function Page() {
   return (
     <>

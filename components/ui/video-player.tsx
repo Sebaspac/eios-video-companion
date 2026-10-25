@@ -1,11 +1,4 @@
-// Video Player from Hirael <https://hirael.com/components/display/video-player>
-// MIT · Mohammad Shehadeh · https://github.com/MohammadShehadeh/hirael
-// Sourced via 21st.dev (@mohammadshehadeh/video-player).
-// EioS skin (v2): deep-teal ground (black only in full screen), white
-// controls as 44px circular buttons on a deep-teal scrim, app-teal progress
-// and teal focus rings on dark.
-// Player logic is unchanged from the original, except the idle fade of the
-// controls: a CSS opacity transition instead of motion's animate().
+// Based on the video player by Hirael (Mohammad Shehadeh, MIT), via 21st.dev.
 
 "use client";
 
@@ -102,7 +95,8 @@ const VideoPlayer = ({
   const [muted, setMuted] = React.useState(false);
   const [fullscreen, setFullscreen] = React.useState(false);
 
-  // Idle lives on the DOM and CSS fades the controls (group-data-[idle=true]): pointer movement never re-renders the player.
+  // Unlike upstream, idle state lives on the DOM and CSS fades the controls,
+  // so pointer movement never re-renders the player.
   const setIdle = React.useCallback((idle: boolean) => {
     const root = rootRef.current;
     if (!root || root.dataset.idle === String(idle)) return;
@@ -127,7 +121,7 @@ const VideoPlayer = ({
     };
   }, []);
 
-  // Metadata can load before hydration, when React isn't listening yet; read it off the element on attach.
+  // Metadata can load before hydration, while React isn't listening, so read it on attach.
   const attachVideo = React.useCallback((video: HTMLVideoElement | null) => {
     videoRef.current = video;
     if (!video) return;
@@ -292,7 +286,6 @@ const VideoPlayerVideo = ({
   ...props
 }: React.ComponentProps<"video">) => {
   const { attachVideo, toggle, media } = useVideoPlayer();
-  // The player needs the element too, so a consumer ref is attached alongside, not instead.
   const composedRef = React.useCallback(
     (video: HTMLVideoElement | null) => {
       attachVideo(video);
@@ -301,7 +294,7 @@ const VideoPlayerVideo = ({
     },
     [attachVideo, ref],
   );
-  // The player's own media handlers always run; a consumer's run after them instead of replacing them.
+  // Consumer media handlers run after the player's instead of replacing them.
   const handlers = Object.fromEntries(
     (Object.keys(media) as MediaHandlerName[]).map((name) => [
       name,
@@ -346,11 +339,9 @@ const VideoPlayerControls = ({
   );
 };
 
-// 44px circular icon buttons; on dark the focus outline switches to app-teal.
 const controlButton =
   "size-11 rounded-full text-paper hover:bg-paper/10 hover:text-paper focus-visible:outline-teal [&_svg:not([class*='size-'])]:size-5";
 
-// Dark theme for the shared Slider: faint white track, app-teal range, borderless white thumb.
 const darkSlider =
   "**:data-[slot=slider-track]:bg-paper/25 **:data-[slot=slider-range]:bg-teal **:data-[slot=slider-thumb]:border-transparent **:data-[slot=slider-thumb]:bg-paper";
 
@@ -515,7 +506,11 @@ const VideoPlayerFullscreen = ({
       className={cn(controlButton, className)}
       {...props}
     >
-      {fullscreen ? <Minimize strokeWidth={1.5} /> : <Maximize strokeWidth={1.5} />}
+      {fullscreen ? (
+        <Minimize strokeWidth={1.5} />
+      ) : (
+        <Maximize strokeWidth={1.5} />
+      )}
     </Button>
   );
 };

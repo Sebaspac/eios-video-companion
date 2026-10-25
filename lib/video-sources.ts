@@ -2,25 +2,18 @@ import "server-only";
 
 import type { VideoLanguageCode } from "@/lib/site";
 
-/**
- * Video file per language. Server-only: the URLs never ship in client
- * JavaScript; the browser receives one source at a time from
- * GET /api/video?lang=xx, and only with a valid access cookie.
- */
+// Server-only so the URLs never ship to the client. The browser gets one
+// source at a time from /api/video, and only with a valid access cookie.
 
 export type VideoSource = {
   /** MP4 (H.264/AAC). HLS needs a player library in browsers without native HLS. */
   src: string;
-  /** Optional still frame shown before playback */
   poster?: string;
-  /** Optional WebVTT captions */
   captions?: string;
 };
 
-/**
- * Add each language's file here when it is delivered (then redeploy).
- * `null` shows "The {Language} video is being prepared. Please check back soon."
- */
+// TODO: Add each language's file as it is delivered, then redeploy. null shows
+// the "being prepared" placeholder.
 export const VIDEO_SOURCES: Record<VideoLanguageCode, VideoSource | null> = {
   de: null,
   en: null,

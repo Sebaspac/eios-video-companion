@@ -6,21 +6,7 @@ import { site } from "@/lib/site";
 
 const { faq } = content;
 
-/*
- * Native <details>/<summary>: works without JavaScript, and closed answers
- * stay in the DOM for search engines (the FAQPage JSON-LD reads the same
- * content.faq).
- *
- * Layout: phones stack heading and list; desktop keeps the heading sticky in
- * columns 1–4 while the list runs in 6–12.
- *
- * Motion, as progressive enhancement: where ::details-content and
- * interpolate-size are supported, the answer opens and closes with a height
- * transition; other browsers open instantly. The plus sits in a soft teal
- * circle; hovering the row tints the circle, opening it turns the plus 45°
- * into an × on a teal circle. Movement is switched off under
- * prefers-reduced-motion.
- */
+// The height transition needs ::details-content and interpolate-size; other browsers open instantly.
 export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="section-y">
@@ -43,7 +29,6 @@ export function Faq() {
                   <WithBookTitle text={item.q} />
                 </span>
 
-                {/* Plus in a 32px circle: hover tints it; open turns the plus 45° into an ×. */}
                 <span
                   aria-hidden="true"
                   className="flex size-8 shrink-0 items-center justify-center rounded-full bg-teal-soft text-teal-strong transition-colors duration-200 ease-out-quart group-not-open:group-hover/summary:bg-teal-tint group-open:bg-teal group-open:text-teal-deep"

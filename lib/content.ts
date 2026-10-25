@@ -1,15 +1,5 @@
-/**
- * All visible copy of the EioS Video Companion page, in one place.
- *
- * Conversion goal (north star): a reader who scanned the QR code in the book
- * unlocks the companion video and starts it; secondary: continues to the
- * official EioS website. Rationale per block and the approval list for EioS
- * live in docs/COPY-STRATEGIE.md.
- *
- * Voice (brand book): sober, evidence-close, no healing promises, no
- * exclamation marks, direct action language. All copy approved by EioS on
- * 24 Oct 2026; health-related changes need EioS approval again.
- */
+// All visible copy for the page; rationale per block in docs/COPY-STRATEGIE.md.
+// Changes to health-related copy need sign-off from EioS.
 
 import { VIDEO_LANGUAGES } from "@/lib/site";
 
@@ -18,7 +8,7 @@ const languageList = `${languageNames.slice(0, -1).join(", ")} and ${languageNam
 
 export const content = {
   meta: {
-    /** Editorial date of the last content change (freshness signal, JSON-LD dateModified). */
+    /** Bump with updatedLabel on every content change (JSON-LD, sitemap, llms.txt). */
     updated: "2026-10-25",
     updatedLabel: "Last updated 25 October 2026",
     title: "„Angst? Und weg!“ – Companion Video | EioS",
@@ -50,10 +40,9 @@ export const content = {
 
   about: {
     title: "What is EioS?",
-    /** Answer-first definition: quotable on its own (search snippets, AI answers). */
+    /** Must stand on its own; reused in JSON-LD and llms.txt. */
     definition:
       "EioS is a structured method developed by Michael Barten-Renon. It is designed to help people work with emotionally distressing experiences.",
-    /** The four words whose initials spell EioS are emphasised in the UI. */
     acronym: {
       before: "The name stands for ",
       words: ["Emotion", "Isolating", "Operative", "Suggestion"],
@@ -73,15 +62,17 @@ export const content = {
   founder: {
     title: "Who is Michael Barten-Renon?",
     body: "Michael Barten-Renon developed the EioS method and wrote „Angst? Und weg!“ to make it available to everyone. Through his clinical practice and his work training professionals, he has focused on explaining the method in a clear, structured way. In the companion video, he personally guides you through its principles and steps.",
-    /**
-     * From the EioS brand book („Unsere Geschichte“, „Brand Values“).
-     * Approved by EioS (24 Oct 2026).
-     */
     milestones: [
       { year: "2009", text: "Develops the EioS method" },
-      { year: "2013", text: "Begins training physicians, psychologists and educators" },
+      {
+        year: "2013",
+        text: "Begins training physicians, psychologists and educators",
+      },
       { year: "2017", text: "Publishes „Angst? Und weg!“" },
-      { year: "2026", text: "150+ trained practitioners · book published in 15 languages" },
+      {
+        year: "2026",
+        text: "150+ trained practitioners · book published in 15 languages",
+      },
     ],
     link: "Learn more about EioS",
     portraitAlt: "Portrait of Michael Barten-Renon",
@@ -101,7 +92,8 @@ export const content = {
   access: {
     sectionLabel: "Access your companion video",
     title: "Unlock your companion video",
-    intro: "Three short steps: enter the code from your book, choose your language, press play.",
+    intro:
+      "Three short steps: enter the code from your book, choose your language, press play.",
     steps: ["Enter code", "Choose language", "Watch"],
     code: {
       label: "Book access code",
@@ -115,13 +107,17 @@ export const content = {
           "This code didn’t work. Please check it against your book – similar characters such as O and 0 or I and 1 are easy to mix up.",
         notRecognisedHelp: "Still not working?",
         notRecognisedHelpLink: "Contact the EioS team",
-        /** Prefix of the help link under every error the reader cannot fix alone. */
+        /** Prefix of the help link under errors the user can't fix alone. */
         helpPrompt: "Need help?",
-        server: "Something went wrong on our side. Please try again in a moment.",
-        /** 503: video access is switched off on the server (e.g. no codes configured). */
-        unavailable: "Video access is not available right now. Please try again later.",
-        expired: "Your saved access has ended. Please enter the code from your book again.",
-        tooMany: "Too many attempts. Please wait about 10 minutes, then try again.",
+        server:
+          "Something went wrong on our side. Please try again in a moment.",
+        /** 503, e.g. ACCESS_CODES not configured. */
+        unavailable:
+          "Video access is not available right now. Please try again later.",
+        expired:
+          "Your saved access has ended. Please enter the code from your book again.",
+        tooMany:
+          "Too many attempts. Please wait about 10 minutes, then try again.",
       },
       accepted: "Code accepted",
       acceptedSaved: "Saved in this browser.",
@@ -133,26 +129,26 @@ export const content = {
       label: "Choose your language",
       placeholder: "Select a language",
       lockedHelper: "Available once your video is unlocked.",
-      /** Live-region announcement when the browser language was preselected (default effect). */
+      /** Screen-reader announcement when the language was preselected from the browser. */
       preselected: (language: string) =>
         `${language} selected based on your browser. You can change it.`,
     },
     stage: {
       locked: "Unlock with the code from your book",
       chooseLanguage: "Choose your language to start",
-      placeholderTitle: (language: string) => `The ${language} video is being prepared.`,
-      placeholderNote: "Please check back soon. Your access stays saved in this browser.",
+      placeholderTitle: (language: string) =>
+        `The ${language} video is being prepared.`,
+      placeholderNote:
+        "Please check back soon. Your access stays saved in this browser.",
       retry: "Try again",
     },
-    returnNote: "Once unlocked, this browser remembers your access, so you can return without the code. On another device, simply enter it again.",
+    returnNote:
+      "Once unlocked, this browser remembers your access, so you can return without the code. On another device, simply enter it again.",
   },
 
   faq: {
     title: "Questions from readers",
-    /**
-     * Rendered as an accordion and as FAQPage structured data.
-     * `link` adds a link after the answer; `to` is a key of site.links.
-     */
+    /** Also rendered as FAQPage JSON-LD. `link.to` is a key of site.links. */
     items: [
       {
         q: "How do I watch the companion video for my book?",
@@ -168,7 +164,6 @@ export const content = {
       },
       {
         q: "Which languages can I choose?",
-        // Generated from the language menu, so it always matches what readers can pick.
         a: `The language menu offers ${languageList}. Only the video changes; this page stays in English.`,
       },
       {

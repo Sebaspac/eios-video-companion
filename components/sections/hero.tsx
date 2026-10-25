@@ -7,21 +7,12 @@ import { content } from "@/lib/content";
 
 const copy = content.hero;
 
-/**
- * Headline and intro render immediately (they are the LCP candidates);
- * the one authored entrance is the actions block and the cover's slower rise.
- */
+// Headline and intro are not animated: they are the LCP candidates.
 const delay = (ms: number) => ({ animationDelay: `${ms}ms` });
 
-/** No single-word last line: bind the last two words with a no-break space. */
-const noOrphan = (text: string) => text.replace(/ (?=\S+$)/, " ");
+// Binds the last two words with a no-break space (U+00A0) to avoid a one-word last line.
+const noOrphan = (text: string) => text.replace(/ (?=\S+$)/, "\u00a0");
 
-/*
- * Desktop: text in columns 1–7, the book panel in 8–12 (the page's shared
- * 12-column grid, 32px gaps), centred against each other. At 1440px the
- * panel is ~456px wide with a ~297px book, so text and visual carry a
- * similar optical weight.
- */
 export function Hero() {
   return (
     <section
@@ -30,13 +21,6 @@ export function Hero() {
     >
       <div className="grid items-center gap-y-16 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-7">
-          {/*
-           * Two weights, echoing the cover's bold „ANGST?“ over light „UND WEG!“.
-           * If the strong line has to wrap on a narrow phone, the no-break space
-           * gives "Your / companion video" instead of an orphaned "video".
-           * lg+: one semibold line, ≈466px at 1024px and ≈514px at 52px, inside
-           * a 547–652px column.
-           */}
           <h1 id="hero-title" className="text-display">
             <span className="block font-semibold text-ink lg:whitespace-nowrap">
               {noOrphan(copy.titleStrong)}
@@ -66,7 +50,7 @@ export function Hero() {
               </Button>
             </div>
 
-            {/* Calm pills; role="list" keeps the list semantics Safari drops with list-style: none. */}
+            {/* role="list" restores the list semantics Safari drops with list-style: none. */}
             <ul role="list" className="mt-6 flex flex-wrap gap-2">
               {copy.reassurance.map((item) => (
                 <li

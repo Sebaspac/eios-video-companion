@@ -1,21 +1,9 @@
 import { useId, type JSX } from "react";
 
-/**
- * EioS primary logo: wordmark in a frame with the red i-bar.
- *
- * Vector reconstruction of the brand-book master (Arial Bold outlines,
- * frame and bar measured from the supplied raster). Path data is identical
- * to public/brand/eios-logo.svg.
- *
- * Frame and letters use `currentColor` (set color to #0A0A0A on light
- * surfaces, #FFFFFF on dark ones). The bar uses `--color-signal`
- * and falls back to #FE0101.
- *
- * Size it with CSS height (e.g. className); width follows the viewBox.
- */
-
 export const LOGO_VIEWBOX = "0 0 1000 424.13";
 
+// TODO: The paths are a measured reconstruction of the brand-book raster. Replace
+// them with the official vector master (public/brand/eios-logo.svg shares them).
 const FRAME_D =
   "M357.32 0H0V424.13H1000V0H434.36V26.48H973.52V397.64H26.48V26.48H357.32Z";
 
@@ -26,9 +14,7 @@ const BAR_D = "M373.38 0H418.3V136.61H373.38Z";
 
 type LogoProps = {
   className?: string;
-  /** Accessible name. Defaults to "EioS". Ignored when decorative. */
   title?: string;
-  /** Hide from assistive tech, e.g. when a visible text label sits next to it. */
   decorative?: boolean;
 };
 

@@ -4,29 +4,16 @@ import type { NextRequest, NextResponse } from "next/server";
 
 import { getAccessCodeConfig, sha256 } from "@/lib/access-codes";
 
-/**
- * The access gate: an httpOnly cookie set by POST /api/access once a book
- * code is accepted, verified by GET /api/access and GET /api/video.
- *
- * Token: base64url(JSON { v: 1, exp: <unix seconds> }) + "." +
- * base64url(HMAC-SHA256(payload part)). Web Crypto only, so it runs in Node
- * and edge runtimes. Signature and expiry are checked on every request.
- *
- * Signing key: ACCESS_TOKEN_SECRET when set; otherwise derived as
- * SHA-256("eios-access-v1:" + the normalised, sorted ACCESS_CODES), so only
- * ACCESS_CODES is required and changing the codes ends all existing sessions.
- */
+// Token: base64url(JSON { v, exp }) + "." + base64url(HMAC-SHA256 of that part),
+// verified on every request. Web Crypto only, so it runs on Node and edge runtimes.
+// Key: ACCESS_TOKEN_SECRET, or else derived from the sorted ACCESS_CODES, so only
+// ACCESS_CODES is required and changing the codes ends all existing sessions.
 
 export const ACCESS_COOKIE = "eios_access";
 
-/**
- * Layout hint only, readable by the page's inline script before first paint
- * so a returning reader sees the compact "unlocked" geometry without a jump.
- * Never trusted for access: the server only verifies ACCESS_COOKIE.
- */
+/** Layout hint for the inline pre-paint script. Never trusted for access. */
 export const ACCESS_HINT_COOKIE = "eios_access_hint";
 
-/** About six months, so readers can return to the video later. */
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 180;
 const TOKEN_VERSION = 1;
 const MAX_TOKEN_LENGTH = 512;
@@ -43,14 +30,19 @@ const decoder = new TextDecoder();
 function toBase64Url(bytes: Uint8Array): string {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return btoa(binary)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
 }
 
 function fromBase64Url(text: string): Uint8Array<ArrayBuffer> | null {
   if (!/^[A-Za-z0-9_-]+$/.test(text)) return null;
   const base64 = text.replace(/-/g, "+").replace(/_/g, "/");
   try {
-    const binary = atob(base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "="));
+    const binary = atob(
+      base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "="),
+    );
     return Uint8Array.from(binary, (char) => char.charCodeAt(0));
   } catch {
     return null;
@@ -59,7 +51,7 @@ function fromBase64Url(text: string): Uint8Array<ArrayBuffer> | null {
 
 let cachedKey: { source: string; key: Promise<CryptoKey> } | null = null;
 
-/** HMAC key for the current configuration, or null when nothing can sign (fail closed). */
+// Null when neither ACCESS_TOKEN_SECRET nor ACCESS_CODES is set; callers fail closed.
 async function signingKey(): Promise<CryptoKey | null> {
   const secret = process.env.ACCESS_TOKEN_SECRET?.trim();
   let source: string;
@@ -91,7 +83,9 @@ async function signingKey(): Promise<CryptoKey | null> {
 
 async function createToken(key: CryptoKey): Promise<string> {
   const exp = Math.floor(Date.now() / 1000) + MAX_AGE_SECONDS;
-  const payload = toBase64Url(encoder.encode(JSON.stringify({ v: TOKEN_VERSION, exp })));
+  const payload = toBase64Url(
+    encoder.encode(JSON.stringify({ v: TOKEN_VERSION, exp })),
+  );
   const signature = new Uint8Array(
     await crypto.subtle.sign("HMAC", key, encoder.encode(payload)),
   );
@@ -131,7 +125,6 @@ async function verifyToken(token: string, key: CryptoKey): Promise<boolean> {
   }
 }
 
-/** Verifies the access cookie's signature and expiry. */
 export async function hasAccess(request: NextRequest): Promise<boolean> {
   const token = request.cookies.get(ACCESS_COOKIE)?.value;
   if (!token) return false;
@@ -139,7 +132,7 @@ export async function hasAccess(request: NextRequest): Promise<boolean> {
   return key ? verifyToken(token, key) : false;
 }
 
-/** Issues a fresh signed access cookie (and the layout hint). False when signing is not configured. */
+/** Sets the signed cookie and the layout hint. False when signing isn't configured. */
 export async function grantAccess(response: NextResponse): Promise<boolean> {
   const key = await signingKey();
   if (!key) return false;
@@ -157,11 +150,15 @@ export async function grantAccess(response: NextResponse): Promise<boolean> {
 }
 
 export function revokeAccess(response: NextResponse): void {
-  response.cookies.set(ACCESS_COOKIE, "", { ...baseOptions, httpOnly: true, maxAge: 0 });
+  response.cookies.set(ACCESS_COOKIE, "", {
+    ...baseOptions,
+    httpOnly: true,
+    maxAge: 0,
+  });
   response.cookies.set(ACCESS_HINT_COOKIE, "", { ...baseOptions, maxAge: 0 });
 }
 
-/** Keeps the layout hint in step with the verified access state (e.g. after expiry or a code change). */
+/** Brings the layout hint in line with the verified state, e.g. after expiry or a code change. */
 export function syncAccessHint(
   request: NextRequest,
   response: NextResponse,

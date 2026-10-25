@@ -18,11 +18,6 @@ type CompanionPlayerProps = {
   source: VideoSource;
 };
 
-/**
- * The 21st.dev player with the controls the page needs. Loaded lazily by
- * PlayerStage only once a real file exists, and keyed per language so
- * switching language loads the new file.
- */
 export function CompanionPlayer({ language, source }: CompanionPlayerProps) {
   return (
     <VideoPlayer

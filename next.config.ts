@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
-// A launch build without its final origin would ship canonical and Open Graph
-// URLs pointing at localhost. Fail early instead.
-if (process.env.SITE_PREVIEW === "false" && !process.env.SITE_URL && !process.env.URL) {
+// Without its final origin, a launch build would point canonical and Open Graph
+// URLs at localhost.
+if (
+  process.env.SITE_PREVIEW === "false" &&
+  !process.env.SITE_URL &&
+  !process.env.URL
+) {
   throw new Error(
     "SITE_URL must be set (e.g. https://video.eios.example) when building with SITE_PREVIEW=false.",
   );
@@ -17,11 +21,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // Brand files keep stable names (they get replaced in place), so cache
-        // for a day and revalidate rather than marking them immutable.
+        // Brand files are replaced in place under the same names, so revalidate
+        // instead of caching them as immutable.
         source: "/brand/:path*",
         headers: [
-          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
         ],
       },
     ];

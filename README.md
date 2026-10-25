@@ -111,7 +111,7 @@ The gate is enforced on the server. Video URLs never reach the browser until a c
 ## Structure
 
 ```
-app/            layout (fonts, metadata, direction contract), page, globals.css, icons, api/access
+app/            layout (fonts, metadata), page, globals.css, icons, api/access
 components/
   brand/        Logo, BookMockup, book-title (WithBookTitle/RichText), new-tab helpers
   sections/     hero, about-eios (+ step-schema), founder, book-video, video-access, explore-further

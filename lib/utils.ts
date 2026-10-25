@@ -1,16 +1,24 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-/**
- * tailwind-merge does not know the custom type scale from globals.css and
- * would read e.g. `text-caption` as a colour, dropping it next to
- * `text-ink-muted`. Registering the sizes keeps both.
- */
+// Without the custom type scale from globals.css, tailwind-merge reads e.g.
+// `text-caption` as a colour and drops it next to `text-ink-muted`.
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
       "font-size": [
-        { text: ["display", "h2", "h3", "lead", "body", "caption", "data", "data-lg"] },
+        {
+          text: [
+            "display",
+            "h2",
+            "h3",
+            "lead",
+            "body",
+            "caption",
+            "data",
+            "data-lg",
+          ],
+        },
       ],
     },
   },

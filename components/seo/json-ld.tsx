@@ -1,11 +1,8 @@
 import { content } from "@/lib/content";
 import { site, siteUrl } from "@/lib/site";
 
-/**
- * Structured data for search engines and AI answer engines, as one @graph.
- * Everything here mirrors visible page content; nothing is claimed that the
- * page does not say. Add a VideoObject once the video files exist.
- */
+// Only state what the visible page says.
+// TODO: Add a VideoObject once the video files exist.
 function buildGraph() {
   const ids = {
     org: `${siteUrl}/#organization`,
@@ -26,13 +23,17 @@ function buildGraph() {
         name: site.company,
         alternateName: "EioS",
         url: site.links.official,
-        // Official EioS profiles (approved 24 Oct 2026).
         sameAs: [
           "https://www.youtube.com/@eios-therapy",
           "https://www.instagram.com/eios.therapy",
           "https://www.tiktok.com/@eiostherapy",
         ],
-        logo: { "@type": "ImageObject", url: `${siteUrl}/apple-icon.png`, width: 180, height: 180 },
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteUrl}/apple-icon.png`,
+          width: 180,
+          height: 180,
+        },
       },
       {
         "@type": "WebSite",
@@ -54,7 +55,10 @@ function buildGraph() {
         dateModified: content.meta.updated,
         about: [{ "@id": ids.book }, { "@id": ids.method }],
         mentions: { "@id": ids.person },
-        primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}/opengraph-image.png` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${siteUrl}/opengraph-image.png`,
+        },
       },
       {
         "@type": "Person",
@@ -75,10 +79,19 @@ function buildGraph() {
         inLanguage: "de",
         image: `${siteUrl}/brand/cover-angst-und-weg.webp`,
         about: { "@id": ids.method },
-        // Current editions (BoD), approved 24 Oct 2026.
         workExample: [
-          { "@type": "Book", bookFormat: "https://schema.org/Paperback", isbn: "9783758329777", inLanguage: "de" },
-          { "@type": "Book", bookFormat: "https://schema.org/EBook", isbn: "9783759716231", inLanguage: "de" },
+          {
+            "@type": "Book",
+            bookFormat: "https://schema.org/Paperback",
+            isbn: "9783758329777",
+            inLanguage: "de",
+          },
+          {
+            "@type": "Book",
+            bookFormat: "https://schema.org/EBook",
+            isbn: "9783759716231",
+            inLanguage: "de",
+          },
         ],
         workTranslation: {
           "@type": "Book",
@@ -116,5 +129,10 @@ function buildGraph() {
 export function JsonLd() {
   // Escape "<" so the JSON can never close the script element early.
   const json = JSON.stringify(buildGraph()).replace(/</g, "\\u003c");
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: json }}
+    />
+  );
 }

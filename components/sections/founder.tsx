@@ -8,16 +8,10 @@ import { site } from "@/lib/site";
 
 const { founder } = content;
 
-/** Four-digit years get a machine-readable <time>; words such as "Today" don't. */
+// A milestone "year" can also be a word such as "Today", which gets no <time>.
 const isYear = (value: string) => /^\d{4}$/.test(value);
 
-/*
- * One DOM order serves both layouts. Mobile (briefing): heading → portrait →
- * body → milestones → link. Desktop 55/45: text in columns 1–6, portrait in
- * 8–12 spanning all text rows and centred against them; the last row is 1fr
- * so any extra portrait height collects below the link and the text column
- * stays grouped.
- */
+// The last row is 1fr so extra portrait height collects below the link, not between text rows.
 export function Founder() {
   return (
     <section id="founder" aria-labelledby="founder-title" className="section-y">

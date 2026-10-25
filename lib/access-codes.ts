@@ -2,28 +2,22 @@ import "server-only";
 
 import { parseAccessCode } from "@/lib/access";
 
-/**
- * Valid book codes from the server-only env var ACCESS_CODES
- * (comma- and/or newline-separated, any case, with or without hyphens).
- * Each entry is normalised with the same parser as reader input; blanks are
- * ignored, malformed entries are skipped and counted in a warning (never
- * logged verbatim). Missing or empty → null, and the API fails closed.
- */
-
 export type AccessCodeConfig = {
-  /** Canonical XXXX-XXXX-XXXX codes, deduplicated and sorted. */
+  /** Canonical and sorted, so reordering ACCESS_CODES keeps the derived cookie key. */
   codes: readonly string[];
-  /** SHA-256 digest of each code, for comparison without early exit. */
   digests: readonly Uint8Array[];
 };
 
 const encoder = new TextEncoder();
 
 export async function sha256(text: string): Promise<Uint8Array<ArrayBuffer>> {
-  return new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(text)));
+  return new Uint8Array(
+    await crypto.subtle.digest("SHA-256", encoder.encode(text)),
+  );
 }
 
-let cached: { raw: string; config: Promise<AccessCodeConfig | null> } | null = null;
+let cached: { raw: string; config: Promise<AccessCodeConfig | null> } | null =
+  null;
 
 async function build(raw: string): Promise<AccessCodeConfig | null> {
   const entries = raw
@@ -39,7 +33,10 @@ async function build(raw: string): Promise<AccessCodeConfig | null> {
     else skipped += 1;
   }
   if (skipped > 0) {
-    console.warn(`ACCESS_CODES: ignored ${skipped} malformed entr${skipped === 1 ? "y" : "ies"}`);
+    // Log the count only, never the entries.
+    console.warn(
+      `ACCESS_CODES: ignored ${skipped} malformed entr${skipped === 1 ? "y" : "ies"}`,
+    );
   }
   if (codes.size === 0) return null;
 
@@ -47,18 +44,17 @@ async function build(raw: string): Promise<AccessCodeConfig | null> {
   return { codes: sorted, digests: await Promise.all(sorted.map(sha256)) };
 }
 
-/** The parsed code list, cached per process for the current env value. */
+/**
+ * Parses ACCESS_CODES (comma or newline separated, any case, hyphens optional),
+ * cached per process. Null when no valid code is set, so callers fail closed.
+ */
 export function getAccessCodeConfig(): Promise<AccessCodeConfig | null> {
   const raw = process.env.ACCESS_CODES ?? "";
   if (!cached || cached.raw !== raw) cached = { raw, config: build(raw) };
   return cached.config;
 }
 
-/**
- * True when `code` (canonical) is one of the configured codes. Hashes both
- * sides and compares every digest byte-for-byte without returning early,
- * so the response time does not reveal how close a guess was.
- */
+/** Compares hashes without returning early, so timing doesn't reveal how close a guess was. */
 export async function isKnownAccessCode(
   code: string,
   config: AccessCodeConfig,

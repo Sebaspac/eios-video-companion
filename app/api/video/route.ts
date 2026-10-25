@@ -1,15 +1,11 @@
 /*
- * /api/video: hands out one video source at a time, only behind the signed
- * access cookie set by POST /api/access (signature and expiry verified on
- * every request). The URL list itself stays server-side (lib/video-sources.ts).
+ * GET ?lang=xx. Failures return { ok: false, reason }.
+ *   200 { ok: true, source }  source is null until that language's file is delivered
+ *   400 unknown_language
+ *   401 locked                no valid access cookie
  *
- *   GET ?lang=xx
- *     200 { ok: true, source: VideoSource | null }   null = file for this language not published yet
- *     400 { ok: false, reason: "unknown_language" }  lang is not one of the 13 codes
- *     401 { ok: false, reason: "locked" }            no valid access cookie
- *
- * When real files arrive, prefer short-lived signed URLs from the video host
- * over permanent public links, so a copied URL stops working.
+ * TODO: Switch to short-lived signed URLs from the video host once the files
+ * exist, so a copied link stops working.
  */
 
 import { NextResponse, type NextRequest } from "next/server";

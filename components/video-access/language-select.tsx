@@ -23,17 +23,11 @@ type LanguageSelectProps = {
   disabled: boolean;
   value: VideoLanguageCode | undefined;
   onValueChange: (code: VideoLanguageCode) => void;
-  /** Session not confirmed yet: follow the pre-paint hint (see VideoAccess) for the helper's geometry. */
+  /** Until the session is known, let VideoAccess's pre-paint hint hide the helper. */
   followHint: boolean;
 };
 
-/**
- * Language picker for the video file (the page itself stays in English).
- * Each option shows the English name plus the endonym, marked up with its
- * own `lang`/`dir`, so readers can find their language in their own script
- * (Arabic and Urdu run right to left inside their own span). The endonym
- * stays ink-muted on the teal-soft highlight (6.4:1).
- */
+/** Picks the video's language only; the page itself stays in English. */
 export function LanguageSelect({
   triggerId,
   helperId,
@@ -48,7 +42,7 @@ export function LanguageSelect({
       <Label htmlFor={triggerId}>{content.access.language.label}</Label>
 
       <Select
-        // "" shows the placeholder again after a reset (Radix convention).
+        // Radix needs "" rather than undefined to show the placeholder again after a reset.
         value={value ?? ""}
         onValueChange={(next) => {
           if (isVideoLanguageCode(next)) onValueChange(next);
@@ -84,7 +78,6 @@ export function LanguageSelect({
         </SelectContent>
       </Select>
 
-      {/* Only while locked; a hinted returning reader gets the unlocked geometry from first paint. */}
       {disabled && (
         <p
           id={helperId}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { Logo } from "@/components/brand/Logo";
+import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -11,10 +11,12 @@ export const metadata: Metadata = {
   alternates: { canonical: null },
 };
 
-/* Same world as the page: white ground, one soft teal panel, the one signal action (teal arrow). */
 export default function NotFound() {
   return (
-    <main id="main" className="page-container flex min-h-dvh flex-col justify-center gap-10 py-16">
+    <main
+      id="main"
+      className="page-container flex min-h-dvh flex-col justify-center gap-10 py-16"
+    >
       <Link href="/" aria-label="EioS home" className="w-fit">
         <Logo className="h-10 w-auto text-ink" decorative />
       </Link>

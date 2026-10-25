@@ -30,7 +30,6 @@ import { LanguageSelect } from "./language-select";
 import { PlayerStage, type StageState } from "./player-stage";
 
 const ACCESS_HASH = "#access";
-/** Roughly how long the smooth scroll to #access takes before the field gets focus. */
 const SCROLL_SETTLE_MS = 450;
 const REQUEST_TIMEOUT_MS = 15_000;
 
@@ -41,11 +40,9 @@ type VideoState =
   | { status: "error" };
 
 type AccessFlowProps = {
-  /** Server-rendered heading and intro, placed beside the stepper. */
   header: React.ReactNode;
 };
 
-/** Joins two sentences without doubling the punctuation of the first. */
 function sentences(first: string, second: string): string {
   return /[.!?…]$/.test(first) ? `${first} ${second}` : `${first}. ${second}`;
 }
@@ -54,10 +51,6 @@ function languageLabel(code: VideoLanguageCode): string {
   return VIDEO_LANGUAGES.find((entry) => entry.code === code)?.label ?? code;
 }
 
-/**
- * First browser language (navigator.languages, in the reader's order) whose
- * primary subtag is a video language: zh-Hant-TW → zh, pt-BR → pt.
- */
 function detectBrowserLanguage(): VideoLanguageCode | undefined {
   try {
     const tags = navigator.languages?.length
@@ -68,25 +61,14 @@ function detectBrowserLanguage(): VideoLanguageCode | undefined {
       if (isVideoLanguageCode(primary)) return primary;
     }
   } catch {
-    // No navigator languages available: leave the choice to the reader.
+    // No language info available; leave the choice to the user.
   }
   return undefined;
 }
 
 /**
- * The access block's interactive island: code → language → player.
- *
- * Access is an httpOnly cookie set by POST /api/access; this component never
- * sees the video URL list. The server always renders the locked state; after
- * mount GET /api/access says whether this browser is already unlocked, and
- * each chosen language fetches its single source from GET /api/video.
- * localStorage only remembers the reader's explicit language choice; without
- * one, the browser language is preselected (not saved, not focused).
- *
- * Until that answer arrives, a layout-only hint (set before first paint by
- * VideoAccess's inline script as data-access-hint on the card) swaps the
- * form for a "checking" stand-in with the unlocked geometry, so a returning
- * reader's restored state doesn't jump.
+ * Access lives in an httpOnly cookie the client can't read, so the server
+ * always renders the locked state and the session is restored after mount.
  */
 export function AccessFlow({ header }: AccessFlowProps) {
   const uid = React.useId();
@@ -120,9 +102,11 @@ export function AccessFlow({ header }: AccessFlowProps) {
 
   React.useEffect(() => {
     unlockedRef.current = unlocked;
-    // Move focus once the DOM reflects the new state (the select is enabled, the field is back).
-    if (unlocked && pendingFocus.current === "select") selectRef.current?.focus();
-    if (!unlocked && pendingFocus.current === "input") inputRef.current?.focus();
+    // Move focus for keyboard and screen-reader users once the target is enabled or mounted again.
+    if (unlocked && pendingFocus.current === "select")
+      selectRef.current?.focus();
+    if (!unlocked && pendingFocus.current === "input")
+      inputRef.current?.focus();
     pendingFocus.current = null;
   }, [unlocked]);
 
@@ -132,7 +116,7 @@ export function AccessFlow({ header }: AccessFlowProps) {
     inputRef.current?.focus();
   }, []);
 
-  /** The cookie is gone or expired: back to the code step, language preference kept. */
+  // Cookie expired: back to the code step, but keep the saved language preference.
   const relock = React.useCallback(() => {
     videoRequestRef.current?.abort();
     videoRequestRef.current = null;
@@ -158,7 +142,10 @@ export function AccessFlow({ header }: AccessFlowProps) {
           `/api/video?lang=${encodeURIComponent(next)}`,
           { cache: "no-store", signal: controller.signal },
         );
-        const result = (await response.json().catch(() => null)) as VideoResult | null;
+        const result = (await response
+          .json()
+          .catch(() => null)) as VideoResult | null;
+        // Superseded by a newer request, a reset or unmount: drop the response.
         if (videoRequestRef.current !== controller) return;
         videoRequestRef.current = null;
 
@@ -169,7 +156,6 @@ export function AccessFlow({ header }: AccessFlowProps) {
         if (!response.ok || !result?.ok) throw new Error("video_unavailable");
 
         setVideo({ status: "ready", source: result.source });
-        // With a real file the select's own value readout and the player in the tab order suffice.
         if (announce && !result.source) {
           setAnnouncement(
             sentences(
@@ -179,7 +165,6 @@ export function AccessFlow({ header }: AccessFlowProps) {
           );
         }
       } catch {
-        // Aborted (superseded, reset, unmount) requests are no longer current: drop them.
         if (videoRequestRef.current !== controller) return;
         videoRequestRef.current = null;
         setVideo({ status: "error" });
@@ -189,11 +174,8 @@ export function AccessFlow({ header }: AccessFlowProps) {
     [relock],
   );
 
-  /**
-   * Once unlocked: the saved explicit choice, else the browser language
-   * (default effect). A browser preselection is neither persisted nor
-   * focused; it returns its announcement so the caller can combine it.
-   */
+  // Saved choice, else the browser language (not persisted). Returns the
+  // preselection announcement so the caller can merge it with its own.
   const applyInitialLanguage = React.useCallback((): string | undefined => {
     const saved = readLanguagePreference();
     const detected = saved ? undefined : detectBrowserLanguage();
@@ -207,7 +189,7 @@ export function AccessFlow({ header }: AccessFlowProps) {
       : undefined;
   }, [loadVideo]);
 
-  // Mount: ask the server whether this browser is already unlocked.
+  // Restore an existing session: this browser may already hold a valid cookie.
   React.useEffect(() => {
     const controller = new AbortController();
     void (async () => {
@@ -217,7 +199,7 @@ export function AccessFlow({ header }: AccessFlowProps) {
           signal: controller.signal,
         });
         const status = (await response.json()) as AccessStatus;
-        // A code accepted while this was in flight already unlocked the flow.
+        // Skip if a code was accepted while this request was in flight.
         if (status.unlocked === true && !unlockedRef.current) {
           unlockedRef.current = true;
           setUnlocked(true);
@@ -225,7 +207,7 @@ export function AccessFlow({ header }: AccessFlowProps) {
           if (preselected) setAnnouncement(preselected);
         }
       } catch {
-        // Offline or aborted: stay locked; the code form still works.
+        // Offline or aborted: stay locked, the code form still works.
       } finally {
         if (!controller.signal.aborted) {
           sessionKnownRef.current = true;
@@ -236,18 +218,19 @@ export function AccessFlow({ header }: AccessFlowProps) {
     return () => controller.abort();
   }, [applyInitialLanguage]);
 
-  // Deep link: focus the field after the scroll to #access settles (only while locked).
+  // Links to #access focus the code field once the smooth scroll has settled.
   React.useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer: number | undefined;
 
     const focusField = (attempt = 0) => {
-      // Wait briefly for the session check, so an unlocked reader's field isn't focused and then removed.
+      // Give the session check up to ~1s so a field about to be removed isn't focused.
       if (!sessionKnownRef.current && attempt < 10) {
         timer = window.setTimeout(() => focusField(attempt + 1), 100);
         return;
       }
-      if (!unlockedRef.current) inputRef.current?.focus({ preventScroll: true });
+      if (!unlockedRef.current)
+        inputRef.current?.focus({ preventScroll: true });
     };
 
     const focusFieldSoon = () => {
@@ -262,8 +245,7 @@ export function AccessFlow({ header }: AccessFlowProps) {
       if (window.location.hash === ACCESS_HASH) focusFieldSoon();
     };
 
-    // Clicking a link to #access while the hash is already #access fires no
-    // hashchange (and client-side routers may not fire one at all).
+    // Same-hash clicks fire no hashchange, so watch clicks on #access links too.
     const onClick = (event: MouseEvent) => {
       if (
         event.button !== 0 ||
@@ -275,7 +257,9 @@ export function AccessFlow({ header }: AccessFlowProps) {
         return;
       }
       const link =
-        event.target instanceof Element ? event.target.closest("a[href]") : null;
+        event.target instanceof Element
+          ? event.target.closest("a[href]")
+          : null;
       if (
         link instanceof HTMLAnchorElement &&
         link.hash === ACCESS_HASH &&
@@ -297,7 +281,6 @@ export function AccessFlow({ header }: AccessFlowProps) {
     };
   }, []);
 
-  // Unmount: drop in-flight requests.
   React.useEffect(
     () => () => {
       codeRequestRef.current?.abort();
@@ -326,14 +309,18 @@ export function AccessFlow({ header }: AccessFlowProps) {
     codeRequestRef.current?.abort();
     const controller = new AbortController();
     codeRequestRef.current = controller;
-    const timeout = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    // Abort a hung request so the form can't stay pending indefinitely.
+    const timeout = window.setTimeout(
+      () => controller.abort(),
+      REQUEST_TIMEOUT_MS,
+    );
 
     setPending(true);
     setError(null);
 
     let outcome: "accepted" | AccessErrorKind;
     try {
-      // A "Use a different code" sign-out must land before the new sign-in.
+      // A pending sign-out from "Use a different code" must land before the new sign-in.
       await revokeRef.current;
       const body: AccessRequest = { code: formatted };
       const response = await fetch("/api/access", {
@@ -343,14 +330,15 @@ export function AccessFlow({ header }: AccessFlowProps) {
         cache: "no-store",
         signal: controller.signal,
       });
-      const result = (await response.json().catch(() => null)) as AccessResult | null;
+      const result = (await response
+        .json()
+        .catch(() => null)) as AccessResult | null;
 
       if (response.ok && result?.ok === true) outcome = "accepted";
       else if (response.status === 401) outcome = "not_recognised";
       else if (response.status === 400) outcome = "format";
       else if (response.status === 429) outcome = "too_many";
       else if (response.status === 503) outcome = "unavailable";
-      // 413 and network errors share the generic message.
       else outcome = "server";
     } catch {
       outcome = "server";
@@ -358,7 +346,7 @@ export function AccessFlow({ header }: AccessFlowProps) {
       window.clearTimeout(timeout);
     }
 
-    // Unmounted or superseded while waiting: drop this response.
+    // Superseded or unmounted while waiting: drop the response.
     if (codeRequestRef.current !== controller) return;
     codeRequestRef.current = null;
     setPending(false);
@@ -447,6 +435,7 @@ export function AccessFlow({ header }: AccessFlowProps) {
             />
           ) : (
             <>
+              {/* VideoAccess's pre-paint hint picks this layout until the session check returns, so restoring doesn't jump. */}
               {!sessionKnown && (
                 <div className="hidden group-data-[access-hint=unlocked]/access:block">
                   <CodeAccepted status="checking" />
@@ -487,7 +476,6 @@ export function AccessFlow({ header }: AccessFlowProps) {
         </div>
       </div>
 
-      {/* On phones the panel itself runs edge to edge, so the stage keeps the full column width. */}
       <div className="mt-8">
         <PlayerStage
           stage={stage}
@@ -502,7 +490,13 @@ export function AccessFlow({ header }: AccessFlowProps) {
         <RichText text={content.access.returnNote} />
       </p>
 
-      <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+      {/* Announces state changes that don't move focus, such as unlock, preselection and load errors. */}
+      <p
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="sr-only"
+      >
         {announcement}
       </p>
     </>

@@ -1,65 +1,41 @@
-/**
- * Central site configuration.
- *
- * Public configuration in one place:
- *  - official EioS URLs (website, imprint, privacy, contact)
- *  - the video file per language lives server-only in lib/video-sources.ts
- *  - preview vs. live mode (env SITE_PREVIEW) and the origin (env SITE_URL)
- */
+// Also imported by client components, but SITE_URL, URL and SITE_PREVIEW are not
+// NEXT_PUBLIC_, so siteUrl and site.isPreview are only reliable on the server.
 
-/**
- * Absolute origin of this page (canonical, Open Graph, sitemap, JSON-LD).
- * SITE_URL wins (final domain); on Netlify the build provides URL (the
- * project's main URL) as a fallback; locally it is localhost.
- */
-export const siteUrl = (process.env.SITE_URL ?? process.env.URL ?? "http://localhost:3000").replace(/\/$/, "");
+// URL is Netlify's build-time site URL; SITE_URL overrides it with the final domain.
+export const siteUrl = (
+  process.env.SITE_URL ??
+  process.env.URL ??
+  "http://localhost:3000"
+).replace(/\/$/, "");
 
 export const site = {
   name: "EioS Video Companion",
   bookTitle: "Angst? Und weg!",
   author: "Michael Barten-Renon",
-  /** Legal entity as named in the EioS brand book (approved). */
   company: "EioS Therapiezentren GmbH",
   description:
     "Your book includes a companion video with step-by-step explanations by Michael Barten-Renon. Enter the access code from your book, choose your language and watch.",
 
-  /**
-   * Preview mode (default): noindex/nofollow, robots.txt disallows all, the
-   * reference portrait is tagged. Launch: build with SITE_PREVIEW=false.
-   * Read at build time on the server only.
-   */
+  /** Default: noindex, robots.txt disallows all. Launch with SITE_PREVIEW=false. */
   isPreview: process.env.SITE_PREVIEW !== "false",
 
-  /**
-   * Official EioS pages (approved 24 Oct 2026).
-   * The privacy policy must also cover this page's access cookie.
-   */
+  /** The privacy policy must also cover this page's access cookie. */
   links: {
     official: "https://eiostherapie.de/",
     imprint: "https://eiostherapie.de/impressum/",
     privacy: "https://eiostherapie.de/datenschutzerklaerung/",
     contact: "https://eiostherapie.de/kontakt/",
-    /** Official method description; used as the entity URL in structured data. */
     method: "https://eiostherapie.de/was-ist-eios/",
   },
 
-  /**
-   * AI crawler policy for robots.txt at launch. Mirrors the official site
-   * (eiostherapie.de, Oct 2026): search and user-triggered AI agents may
-   * read and cite the page; crawlers that only collect training data are
-   * blocked. Set `allowTraining: true` to open those as well.
-   */
+  /** Training-only AI crawlers stay blocked at launch, matching eiostherapie.de. */
   aiCrawlers: {
     allowTraining: false,
   },
 } as const;
 
-/**
- * The 13 video languages from the briefing, in the briefing's order.
- * `native` helps readers who do not read English find their video.
- * Chinese and Portuguese variants (e.g. Simplified/Traditional, BR/PT)
- * get renamed once the final video files are delivered.
- */
+// TODO: Rename zh and pt to their exact variants (e.g. Simplified/Traditional,
+// BR/PT) once the video files are delivered.
 export const VIDEO_LANGUAGES = [
   { code: "de", label: "German", native: "Deutsch" },
   { code: "en", label: "English", native: "English" },

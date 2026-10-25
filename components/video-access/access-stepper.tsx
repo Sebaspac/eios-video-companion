@@ -24,21 +24,13 @@ type AccessStepperProps = {
   activeStep: AccessStep;
 };
 
-/**
- * Read-only progress display (the steps are driven by the form, not clicked).
- * Circular nodes joined by 2px connectors that turn app-teal once the step
- * before them is complete. Items keep their natural width and the connectors
- * share the rest equally, so both connectors are always the same length.
- * Below `sm` only the active step shows its title (it may wrap at 320px);
- * the others stay available to screen readers.
- */
+/** Read-only progress display; the steps follow the form and aren't clickable. */
 export function AccessStepper({ activeStep }: AccessStepperProps) {
   return (
     <Stepper
       value={activeStep}
       role="list"
       aria-label="Your progress"
-      // Fixed row height: a wrapped title at 320px never changes the block's height.
       className="min-h-11 items-center"
     >
       {STEPS.map(({ step, title }) => (
@@ -71,7 +63,7 @@ export function AccessStepper({ activeStep }: AccessStepperProps) {
             </StepperTrigger>
           </StepperItem>
           {step < STEPS.length && (
-            // Outside the item, so the completed colour is set here rather than via group-data.
+            // Rendered outside the item, so the completed colour can't come from group-data.
             <StepperSeparator
               className={cn(
                 "mx-1 min-w-6 flex-1 sm:mx-3",

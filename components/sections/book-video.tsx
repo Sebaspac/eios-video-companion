@@ -2,21 +2,15 @@ import { BookOpen, Clock, Play } from "lucide-react";
 
 import { BookMockup } from "@/components/brand/book-mockup";
 import { WithBookTitle } from "@/components/brand/book-title";
-import { Logo } from "@/components/brand/Logo";
+import { Logo } from "@/components/brand/logo";
 import { content } from "@/lib/content";
 
 const { book } = content;
 
-/** One icon per entry in content.book.features, in the same order. */
+// One icon per entry in content.book.features, in the same order.
 const FEATURE_ICONS = [BookOpen, Clock] as const;
 
-/*
- * Mobile: heading → visual → copy, so the repeated cover arrives with its
- * context (same rhythm as the founder section). Desktop: visual centred in
- * columns 1–6, copy in 7–12. The copy sits in the middle rows of a
- * 1fr/auto/1fr stack, which centres it against the visual whichever side is
- * taller.
- */
+// The 1fr rows above and below the copy centre it against the visual, whichever is taller.
 export function BookVideo() {
   return (
     <section id="book" aria-labelledby="book-title" className="section-y">
@@ -29,21 +23,10 @@ export function BookVideo() {
         </h2>
 
         <div className="mt-10 lg:col-span-5 lg:col-start-1 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:self-center">
-          {/*
-           * Cluster, sized to carry the same weight as the copy:
-           * phones: book 180×286 + tile 220×124 → 280×398 (fits 320px screens);
-           * sm+: book 220×350 + tile 280×158 → 420×494.
-           * On the real cover the author line ends at 92.4% of the height, so
-           * the bottom ~7.6% (22px / 27px) is blank. The tile crosses the
-           * book's lower edge by only ~12px / ~14px, inside that blank margin,
-           * so every line of the cover stays visible. The wrapper's right and
-           * bottom padding reserve the tile's overhang. Centred on phones and
-           * tablets; from lg it starts at the track edge like every other visual.
-           */}
+          {/* The cover's author line ends at ~92% of its height; the tile only overlaps the blank margin below. */}
           <div className="relative mx-auto w-fit pr-25 pb-28 sm:pr-50 sm:pb-36 lg:mx-0">
             <BookMockup size="sm" className="w-[180px] sm:w-[220px]" />
 
-            {/* Focus ring drawn inside the dark tile, where app-teal reads clearly. */}
             <a
               href="#access"
               aria-label={book.tileLabel}

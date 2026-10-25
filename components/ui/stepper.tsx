@@ -1,7 +1,4 @@
-// Stepper from Origin UI <https://originui.com> · MIT
-// Sourced via 21st.dev. Re-skinned for EioS (v2, after the 21st "Basic
-// Stepper"): 32px circular indicators with Inter tabular numerals, joined by
-// 2px rounded connectors that turn app-teal once a step is complete.
+// Based on the Stepper from Origin UI (MIT), via 21st.dev.
 
 "use client";
 
@@ -12,7 +9,6 @@ import { createContext, useContext } from "react";
 
 import { cn } from "@/lib/utils";
 
-// Types
 type StepperContextValue = {
   activeStep: number;
   setActiveStep: (step: number) => void;
@@ -28,7 +24,6 @@ type StepItemContextValue = {
 
 type StepState = "active" | "completed" | "inactive" | "loading";
 
-// Contexts
 const StepperContext = createContext<StepperContextValue | undefined>(
   undefined,
 );
@@ -52,7 +47,6 @@ const useStepItem = () => {
   return context;
 };
 
-// Components
 interface StepperProps extends React.HTMLAttributes<HTMLDivElement> {
   defaultValue?: number;
   value?: number;
@@ -103,7 +97,6 @@ function Stepper({
   );
 }
 
-// StepperItem
 interface StepperItemProps extends React.HTMLAttributes<HTMLDivElement> {
   step: number;
   completed?: boolean;
@@ -152,16 +145,11 @@ function StepperItem({
   );
 }
 
-// StepperTrigger
-interface StepperTriggerProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface StepperTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   asChild?: boolean;
 }
 
-/**
- * Clickable step. For a read-only progress display use `asChild` with a
- * non-interactive element: it renders the child as-is, without click handling.
- */
+/** For a read-only progress display, pass `asChild` with a non-interactive child. */
 function StepperTrigger({
   asChild = false,
   className,
@@ -196,17 +184,10 @@ function StepperTrigger({
   );
 }
 
-// StepperIndicator
 interface StepperIndicatorProps extends React.HTMLAttributes<HTMLDivElement> {
   asChild?: boolean;
 }
 
-/*
- * Upcoming: paper disc with a 1px line-strong ring and an ink-muted numeral.
- * Active: teal-deep disc, paper numeral. Completed: app-teal disc with a
- * teal-deep check. Colours cross-fade in 300ms; the numeral and the check
- * swap with a short scale (both collapse to opacity under reduced motion).
- */
 function StepperIndicator({
   asChild = false,
   className,
@@ -256,13 +237,15 @@ function StepperIndicator({
   );
 }
 
-// StepperTitle
 interface StepperTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
-  /** Render the child element instead of an h3 (e.g. a span when the steps are not document headings). */
   asChild?: boolean;
 }
 
-function StepperTitle({ asChild = false, className, ...props }: StepperTitleProps) {
+function StepperTitle({
+  asChild = false,
+  className,
+  ...props
+}: StepperTitleProps) {
   const Comp = asChild ? Slot.Root : "h3";
   return (
     <Comp
@@ -276,7 +259,6 @@ function StepperTitle({ asChild = false, className, ...props }: StepperTitleProp
   );
 }
 
-// StepperDescription
 function StepperDescription({
   className,
   ...props
@@ -290,7 +272,6 @@ function StepperDescription({
   );
 }
 
-// StepperSeparator
 function StepperSeparator({
   className,
   ...props

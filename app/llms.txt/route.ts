@@ -3,10 +3,7 @@ import { VIDEO_LANGUAGES, site, siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-/**
- * /llms.txt — a plain-text summary for AI assistants (llmstxt.org format),
- * generated from the same copy as the page so the two never drift apart.
- */
+// llmstxt.org summary, built from lib/content.ts so it can't drift from the page.
 export function GET() {
   const faq = content.faq.items
     .map((item) => `### ${item.q}\n${item.a}`)

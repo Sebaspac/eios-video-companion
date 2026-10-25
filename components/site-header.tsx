@@ -1,12 +1,12 @@
 "use client";
 
-// Adapted from "Header 1" by efferd via 21st.dev (@efferd/header-1), MIT.
+// Based on "Header 1" by efferd (MIT), via 21st.dev.
 import * as React from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { ArrowDown } from "lucide-react";
 
-import { Logo } from "@/components/brand/Logo";
+import { Logo } from "@/components/brand/logo";
 import { NewTabIndicator, newTabProps } from "@/components/brand/new-tab";
 import { Button } from "@/components/ui/button";
 import { MenuToggleIcon } from "@/components/ui/menu-toggle-icon";
@@ -25,7 +25,7 @@ const NAV_LINKS = [
 
 type NavHref = (typeof NAV_LINKS)[number]["href"];
 
-/* The "watch" link is the menu's CTA button, so it is not repeated as a row. */
+// The mobile menu shows "watch" as its main button, so it isn't repeated as a row.
 const MENU_ROWS = NAV_LINKS.filter((link) => link.href !== "#access");
 
 const PANEL_ID = "mobile-menu";
@@ -40,7 +40,7 @@ export function SiteHeader() {
   const panelRef = React.useRef<HTMLElement>(null);
   const inertRef = React.useRef<HTMLElement[]>([]);
 
-  // Undo scroll lock + inert synchronously, before the browser follows an anchor.
+  // Synchronous, so the page is scrollable and no longer inert before the browser follows an anchor.
   const release = React.useCallback(() => {
     document.body.style.overflow = "";
     inertRef.current.forEach((el) => {
@@ -55,14 +55,11 @@ export function SiteHeader() {
       setOpen(false);
       if (restoreFocus) toggleRef.current?.focus();
     },
-    [release]
+    [release],
   );
 
-  /*
-   * Disclosure pattern: while the menu is open, everything except the header
-   * and the panel (skip link, #main, footer…) is inert and the page cannot scroll.
-   * Walks up from the header so it holds even if the layout gains wrappers.
-   */
+  // While open, everything outside the header and panel is inert so focus can't leave the menu.
+  // Walks up from the header so extra layout wrappers are covered too.
   React.useEffect(() => {
     if (!open) return;
     const panel = panelRef.current;
@@ -91,7 +88,6 @@ export function SiteHeader() {
     return release;
   }, [open, release]);
 
-  // Escape closes and returns focus to the toggle.
   React.useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -103,7 +99,7 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, close]);
 
-  // The panel is mobile-only: close it when the viewport grows to md.
+  // The panel is md:hidden; close it on resize so the page isn't left inert and scroll-locked.
   React.useEffect(() => {
     if (!open) return;
     const query = window.matchMedia(MD_QUERY);
@@ -119,8 +115,7 @@ export function SiteHeader() {
       ref={headerRef}
       className={cn(
         "sticky top-0 z-50 h-[var(--header-h)] bg-paper transition-shadow duration-300 ease-out-quart",
-        // No hairline: a soft lift once the page scrolls, or above the open menu sheet.
-        (scrolled || open) && "shadow-soft"
+        (scrolled || open) && "shadow-soft",
       )}
     >
       <div className="page-container flex h-full items-center justify-between gap-8">
@@ -201,13 +196,7 @@ export function SiteHeader() {
               <ArrowDown aria-hidden="true" strokeWidth={1.5} />
             </a>
           </Button>
-          {/* Centred like the signal button above, so both mobile actions read as one pair. */}
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="w-full"
-          >
+          <Button asChild size="lg" variant="outline" className="w-full">
             <a
               href={site.links.official}
               {...newTabProps}
@@ -234,8 +223,6 @@ function MobileMenu({
 }) {
   if (!open || typeof document === "undefined") return null;
 
-  // A full paper sheet below the header (not a floating surface, so square);
-  // the header's soft shadow divides the two.
   return createPortal(
     <nav
       ref={panelRef}
@@ -245,21 +232,18 @@ function MobileMenu({
     >
       <div className="page-container pt-4 pb-12">{children}</div>
     </nav>,
-    document.body
+    document.body,
   );
 }
 
-/**
- * Marks the nav link whose section crosses a thin band just above the
- * viewport's middle. Sections between the linked ones clear the mark.
- */
+// A section counts as active while it crosses a thin band just above mid-viewport.
 function useActiveSection(): NavHref | null {
   const [active, setActive] = React.useState<NavHref | null>(null);
 
   React.useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
     const targets = NAV_LINKS.map(({ href }) =>
-      document.querySelector<HTMLElement>(href)
+      document.querySelector<HTMLElement>(href),
     ).filter((el): el is HTMLElement => el !== null);
     if (targets.length === 0) return;
 
@@ -271,9 +255,11 @@ function useActiveSection(): NavHref | null {
           if (entry.isIntersecting) visible.add(href);
           else visible.delete(href);
         }
-        setActive(NAV_LINKS.find(({ href }) => visible.has(href))?.href ?? null);
+        setActive(
+          NAV_LINKS.find(({ href }) => visible.has(href))?.href ?? null,
+        );
       },
-      { rootMargin: "-40% 0px -55% 0px" }
+      { rootMargin: "-40% 0px -55% 0px" },
     );
 
     targets.forEach((target) => observer.observe(target));

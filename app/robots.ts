@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 
 import { site, siteUrl } from "@/lib/site";
 
-/** Crawlers that only collect AI training data (no search, no citations). */
+// Training-only crawlers. AI search and answer agents (OAI-SearchBot,
+// ChatGPT-User, PerplexityBot, ...) fall under the "*" rule.
 const TRAINING_CRAWLERS = [
   "GPTBot",
   "ClaudeBot",
@@ -14,12 +15,6 @@ const TRAINING_CRAWLERS = [
   "meta-externalagent",
 ];
 
-/**
- * Preview: keep every crawler out. Launch (SITE_PREVIEW=false): allow search
- * engines and AI search/answer agents (OAI-SearchBot, ChatGPT-User,
- * PerplexityBot, Claude-SearchBot, …) via the wildcard rule, keep the API
- * out, and follow site.aiCrawlers for training-only crawlers.
- */
 export default function robots(): MetadataRoute.Robots {
   if (site.isPreview) {
     return { rules: { userAgent: "*", disallow: "/" } };

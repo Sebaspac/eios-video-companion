@@ -1,22 +1,15 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import { Slider as SliderPrimitive } from "radix-ui"
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { Slider as SliderPrimitive } from "radix-ui";
 
 type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
-  /** Human-readable value for assistive tech (e.g. "1:05 of 10:00"), set as aria-valuetext on each thumb. */
-  getValueText?: (value: number, index: number) => string
-}
+  /** Sets aria-valuetext on each thumb, e.g. "1:05 of 10:00". */
+  getValueText?: (value: number, index: number) => string;
+};
 
-/**
- * shadcn/ui Slider, EioS skin (v2): 4px rounded track, app-teal range,
- * 14px white circular thumb; keyboard focus swaps the global outline for a
- * 3px app-teal ring around the thumb (built for dark grounds such as the
- * video player, which also tints the track via its own classes).
- * Radix names the Thumb (role="slider"), not the Root, so `aria-label` /
- * `aria-labelledby` passed to <Slider> are forwarded to every thumb.
- */
+// Radix puts role="slider" on the Thumb, not the Root, so the name goes to each thumb.
 function Slider({
   className,
   defaultValue,
@@ -35,8 +28,8 @@ function Slider({
         : Array.isArray(defaultValue)
           ? defaultValue
           : [min, max],
-    [value, defaultValue, min, max]
-  )
+    [value, defaultValue, min, max],
+  );
 
   return (
     <SliderPrimitive.Root
@@ -47,20 +40,20 @@ function Slider({
       max={max}
       className={cn(
         "relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50 min-h-6 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:min-w-6 data-[orientation=vertical]:flex-col",
-        className
+        className,
       )}
       {...props}
     >
       <SliderPrimitive.Track
         data-slot="slider-track"
         className={cn(
-          "relative grow overflow-hidden rounded-full bg-line-strong data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1"
+          "relative grow overflow-hidden rounded-full bg-line-strong data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1",
         )}
       >
         <SliderPrimitive.Range
           data-slot="slider-range"
           className={cn(
-            "absolute rounded-full bg-teal data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
+            "absolute rounded-full bg-teal data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
           )}
         />
       </SliderPrimitive.Track>
@@ -79,8 +72,8 @@ function Slider({
         />
       ))}
     </SliderPrimitive.Root>
-  )
+  );
 }
 
-export { Slider }
-export type { SliderProps }
+export { Slider };
+export type { SliderProps };

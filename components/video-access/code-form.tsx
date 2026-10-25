@@ -38,7 +38,6 @@ export const ERROR_MESSAGES: Record<AccessErrorKind, string> = {
   expired: copy.errors.expired,
 };
 
-/** Errors the reader cannot fix by retyping get a way to reach a person. */
 const HELP_PROMPT: Partial<Record<AccessErrorKind, string>> = {
   not_recognised: copy.errors.notRecognisedHelp,
   too_many: copy.errors.helpPrompt,
@@ -46,25 +45,14 @@ const HELP_PROMPT: Partial<Record<AccessErrorKind, string>> = {
   unavailable: copy.errors.helpPrompt,
 };
 
-/*
- * Layout shared by the form and its confirmation: label, then a grid of
- *   phones: field / message / action      (three rows)
- *   sm+:    field + action, message below (two rows)
- * The form's message slot reserves three lines on phones and two from sm, so
- * helper ↔ the short errors never move the player (the longer "not
- * recognised" error with its help link may grow it, right after the reader's
- * own submit). The confirmation is more compact (see CodeAccepted): the
- * player moves up on unlock, a shift that follows the reader's own action and
- * is therefore excluded from CLS.
- */
 const GRID = "grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]";
 const FIELD_CELL = "sm:col-start-1 sm:row-start-1";
 const ACTION_CELL = "sm:col-start-2 sm:row-start-1";
+// Reserve room for the helper or a short error so swapping them doesn't shift the page.
 const MESSAGE_SLOT =
   "min-h-[3lh] text-caption sm:col-span-2 sm:row-start-2 sm:min-h-[2lh]";
 const LABEL_TEXT = "text-[0.9375rem] leading-snug font-medium text-ink";
 
-/** Position right after the n-th code character in a formatted value. */
 function caretAfterChars(formatted: string, count: number): number {
   if (count <= 0) return 0;
   let seen = 0;
@@ -109,8 +97,7 @@ export function CodeForm({
     let chars = normaliseAccessCode(raw);
     let charsBeforeCaret = normaliseAccessCode(raw.slice(0, caret)).length;
 
-    // Deleting only an auto-inserted hyphen would be undone by re-formatting;
-    // remove the neighbouring character instead, as the reader expects.
+    // Re-formatting would restore a deleted hyphen, so remove the adjacent character instead.
     if (chars === normaliseAccessCode(code)) {
       if (inputType === "deleteContentBackward" && charsBeforeCaret > 0) {
         chars =
@@ -125,7 +112,6 @@ export function CodeForm({
     const next = formatAccessCode(chars);
     onCodeChange(next);
 
-    // Keep the caret next to the character the reader just typed or removed.
     const position = caretAfterChars(
       next,
       Math.min(charsBeforeCaret, ACCESS_CODE_CHARS),
@@ -177,7 +163,6 @@ export function CodeForm({
               role="alert"
               className="flex items-start gap-2 text-ink"
             >
-              {/* Red only on the field border and this icon; the message itself stays ink. */}
               <AlertCircle
                 aria-hidden="true"
                 strokeWidth={1.5}
@@ -209,7 +194,7 @@ export function CodeForm({
           )}
         </div>
 
-        {/* Focus stays on the button while checking (aria-disabled, not disabled); min-width keeps it steady. */}
+        {/* aria-disabled rather than disabled, so focus stays on the button while checking. */}
         <Button
           type="submit"
           size="lg"
@@ -239,24 +224,15 @@ export function CodeForm({
 type CodeAcceptedProps =
   | {
       status: "accepted";
-      /** The code accepted in this visit; null after a reload (only the cookie survives). */
+      /** Null after a reload, when only the cookie remains. */
       code: string | null;
-      /** Play the one-time success moment (the reader's own submit, never on restore). */
       celebrate: boolean;
       onReset: () => void;
     }
   | {
-      /** Same geometry, shown while GET /api/access confirms a returning reader. */
       status: "checking";
     };
 
-/*
- * Compact at every width: the confirmation is one 56px box (+ the reset
- * action), with no message row, so nothing empty sits above the player.
- * Inside the box the secondary line sits right-aligned next to "Code
- * accepted" when the box is wide enough (container query), otherwise on a
- * second line; the box height never changes either way.
- */
 const ACCEPTED_GRID = "grid gap-x-3 gap-y-2 sm:grid-cols-[minmax(0,1fr)_auto]";
 const ACCEPTED_ACTION =
   "h-11 justify-self-start text-[0.9375rem] font-normal text-ink-soft hover:text-ink sm:h-14 sm:px-2";
@@ -264,11 +240,10 @@ const ACCEPTED_BOX =
   "@container flex h-14 items-center gap-3 rounded-md border border-line bg-paper px-3 sm:px-4";
 const ACCEPTED_TEXT =
   "flex min-w-0 flex-1 flex-col leading-tight @[23rem]:flex-row @[23rem]:items-baseline @[23rem]:justify-between @[23rem]:gap-4";
-/** Success moment: the box fades in and settles 4px (200ms); skipped under reduced motion. */
 const SETTLE =
   "motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-200 motion-safe:ease-out";
 
-/** lucide's check path, inline so its stroke can draw itself once on success (teal-deep on the teal disc). */
+// lucide's Check path, inlined so the stroke can be animated.
 function DrawnCheck({ draw }: { draw: boolean }) {
   const pathRef = React.useRef<SVGPathElement>(null);
 
@@ -276,7 +251,7 @@ function DrawnCheck({ draw }: { draw: boolean }) {
     const path = pathRef.current;
     if (!draw || !path || typeof path.animate !== "function") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // pathLength=1 makes the dash maths length-independent; opacity hides the round cap's dot at the start.
+    // pathLength=1 keeps the dash maths length-independent; the opacity step hides the round cap's dot.
     const animation = path.animate(
       [
         { strokeDashoffset: "1", opacity: 0 },
@@ -304,17 +279,17 @@ function DrawnCheck({ draw }: { draw: boolean }) {
       aria-hidden="true"
       className="size-4"
     >
-      <path ref={pathRef} d="M20 6 9 17l-5-5" pathLength={1} strokeDasharray="1" />
+      <path
+        ref={pathRef}
+        d="M20 6 9 17l-5-5"
+        pathLength={1}
+        strokeDasharray="1"
+      />
     </svg>
   );
 }
 
-/**
- * Confirmation that replaces the form once the code is accepted, or (status
- * "checking") a neutral stand-in with identical geometry while a returning
- * reader's session is confirmed. The reset action sits where the submit
- * button was: next to the code it changes.
- */
+/** Replaces the form once unlocked; "checking" keeps the same footprint while a session is restored. */
 export function CodeAccepted(props: CodeAcceptedProps) {
   if (props.status === "checking") {
     return (
@@ -328,7 +303,7 @@ export function CodeAccepted(props: CodeAcceptedProps) {
             />
             <span className="text-ink-muted">{copy.checking}</span>
           </div>
-          {/* Same footprint as the reset link, so the box has the same width as in the accepted state. */}
+          {/* Invisible copy of the reset link, so the box matches its width in the accepted state. */}
           <span
             aria-hidden="true"
             className={cn(
@@ -357,11 +332,15 @@ export function CodeAccepted(props: CodeAcceptedProps) {
             <DrawnCheck draw={celebrate} />
           </span>
           <span className={ACCEPTED_TEXT}>
-            <span className="truncate font-medium text-ink">{copy.accepted}</span>
+            <span className="truncate font-medium text-ink">
+              {copy.accepted}
+            </span>
             {code ? (
               <span className="truncate font-mono text-data tracking-[0.08em] text-ink-muted tabular-nums">
                 <span aria-hidden="true">{maskAccessCode(code)}</span>
-                <span className="sr-only">Code ending in {lastAccessCodeGroup(code)}</span>
+                <span className="sr-only">
+                  Code ending in {lastAccessCodeGroup(code)}
+                </span>
               </span>
             ) : (
               <span className="truncate text-data text-ink-muted">

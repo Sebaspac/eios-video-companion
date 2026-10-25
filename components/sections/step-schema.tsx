@@ -6,9 +6,8 @@ import { cn } from "@/lib/utils";
 
 const STEP_COUNT = 14;
 const COLUMNS = 7;
-/** Delay between neighbouring stations as the reading head moves on (ms). */
+// Reading head: each station lights up STAGGER_MS after the previous one and stays lit for HOLD_MS.
 const STAGGER_MS = 90;
-/** How long each station stays filled (ms). */
 const HOLD_MS = 280;
 
 type Cell = {
@@ -17,10 +16,7 @@ type Cell = {
   column: number;
 };
 
-/*
- * Snake order: 01→07 left to right, then 08 (under 07) back to 14 (under 01),
- * so one continuous line can run through every station in sequence.
- */
+// Snake order: 01-07 left to right, then back from 08 (under 07) to 14 (under 01).
 const CELLS: Cell[] = Array.from({ length: STEP_COUNT }, (_, i) => {
   const step = i + 1;
   const firstRow = step <= COLUMNS;
@@ -31,44 +27,21 @@ const CELLS: Cell[] = Array.from({ length: STEP_COUNT }, (_, i) => {
   };
 });
 
-/*
- * The path in cell units (7×2 square cells): through the centres of 01→07,
- * down to 08, back to 14. Corners and ends sit under the opaque stations,
- * so only the connectors between neighbouring circles show.
- */
 const PATH_D = `M0.5 0.5H${COLUMNS - 0.5}V1.5H0.5`;
 
-/** Splits "14 steps · one fixed order" so the figure can be set apart from the prose. */
 function splitData(text: string) {
   const [figure = text, ...rest] = text.split(" · ");
   return { figure, prose: rest.join(" · ") };
 }
 
 type StepSchemaProps = {
-  /** Accessible name of the step list. */
   label: string;
   caption: string;
   data: string;
   note: string;
-  /** Screen-reader prefix per station, read as "Step 1". Not in lib/content.ts yet. */
   stepLabel?: string;
 };
 
-/**
- * The 14 EioS steps as one path on a soft teal panel. The 7×2 cells are an
- * invisible layout grid; the only marks are the circular stations and the
- * 2px teal line joining them in snake order. Structure only: the step names
- * are not published, so none are shown or invented here. 01 (start) is a
- * teal station, 14 (end) a deep-teal one.
- *
- * Motion: the first time the figure scrolls into view, a reading head passes
- * along the path, briefly tinting each station, and the schema returns to
- * its static state. Skipped under prefers-reduced-motion; the static schema
- * renders without JavaScript.
- *
- * Strings come in as props from the server section (lib/content.ts), so the
- * copy object stays out of the client bundle.
- */
 export function StepSchema({
   label,
   caption,
@@ -78,7 +51,6 @@ export function StepSchema({
 }: StepSchemaProps) {
   const figureRef = useRef<HTMLElement>(null);
   const dataParts = splitData(data);
-  // Bitmask of the stations the reading head currently fills (bit i = step i + 1).
   const [lit, setLit] = useState(0);
 
   useEffect(() => {
@@ -107,7 +79,7 @@ export function StepSchema({
         };
         frame = requestAnimationFrame(tick);
       },
-      { threshold: 0.4 }
+      { threshold: 0.4 },
     );
 
     observer.observe(figure);
@@ -122,7 +94,6 @@ export function StepSchema({
       ref={figureRef}
       className="w-full max-w-[460px] rounded-xl bg-teal-soft p-6 sm:p-8 lg:max-w-none lg:p-10"
     >
-      {/* Station: 28px with 13px numerals on phones, 36px with 16px numerals from sm. */}
       <div className="relative [--station:1.75rem] sm:[--station:2.25rem]">
         <svg
           aria-hidden="true"
@@ -165,7 +136,7 @@ export function StepSchema({
                     isStart && "bg-teal text-teal-deep",
                     isEnd && "bg-teal-deep text-paper",
                     isWaypoint &&
-                      "border border-line-strong bg-paper text-ink-soft transition-[background-color,border-color,color] duration-300 ease-out-expo group-data-lit:border-teal group-data-lit:bg-teal-tint group-data-lit:text-ink group-data-lit:duration-100"
+                      "border border-line-strong bg-paper text-ink-soft transition-[background-color,border-color,color] duration-300 ease-out-expo group-data-lit:border-teal group-data-lit:bg-teal-tint group-data-lit:text-ink group-data-lit:duration-100",
                   )}
                 >
                   {String(step).padStart(2, "0")}
