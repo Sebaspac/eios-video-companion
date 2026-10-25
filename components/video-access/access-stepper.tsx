@@ -22,18 +22,17 @@ const STEPS = content.access.steps.map((title, index) => ({
 
 type AccessStepperProps = {
   activeStep: AccessStep;
-  /** Red bar on the active step. Off while the red "Unlock my video" button is on screen. */
-  showMark: boolean;
 };
 
 /**
  * Read-only progress display (the steps are driven by the form, not clicked).
- * Items keep their natural width and the connectors share the rest equally,
- * so both connectors are always the same length. Below `sm` only the active
- * step shows its title (it may wrap at 320px); the others stay available to
- * screen readers.
+ * Circular nodes joined by 2px connectors that turn app-teal once the step
+ * before them is complete. Items keep their natural width and the connectors
+ * share the rest equally, so both connectors are always the same length.
+ * Below `sm` only the active step shows its title (it may wrap at 320px);
+ * the others stay available to screen readers.
  */
-export function AccessStepper({ activeStep, showMark }: AccessStepperProps) {
+export function AccessStepper({ activeStep }: AccessStepperProps) {
   return (
     <Stepper
       value={activeStep}
@@ -51,7 +50,7 @@ export function AccessStepper({ activeStep, showMark }: AccessStepperProps) {
           >
             <StepperTrigger asChild>
               <div className="flex items-center gap-2 sm:gap-3">
-                <StepperIndicator mark={showMark} aria-hidden="true" />
+                <StepperIndicator aria-hidden="true" />
                 <StepperTitle asChild>
                   <span
                     className={cn(
@@ -76,7 +75,7 @@ export function AccessStepper({ activeStep, showMark }: AccessStepperProps) {
             <StepperSeparator
               className={cn(
                 "mx-1 min-w-6 flex-1 sm:mx-3",
-                step < activeStep && "bg-ink",
+                step < activeStep && "bg-teal",
               )}
             />
           )}

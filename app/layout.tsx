@@ -62,11 +62,11 @@ export const viewport: Viewport = {
  * on a public deploy (see DESIGN.md).
  */
 const DIRECTION_CONTRACT = `<!--
-THESIS: An explanation-first companion page organised by the EioS logo's own grammar, a thin black frame broken by one red mark; it refuses the wellness-landing default of soft gradients, smiling stock and testimonial carousels.
-OWN-WORLD: White ground, #0A0A0A ink, square-cornered black frames, one red bar (#FE0101) as the only colour signal; Archivo Bold over Archivo Light like the book cover, Inter body, IBM Plex Mono only for codes, steps and years.
+THESIS: An explanation-first companion page that feels calm, light and trustworthy for readers under strain; it refuses the wellness-landing default of soft gradients, smiling stock and testimonial carousels, and the institutional look of black frames.
+OWN-WORLD: White ground with soft teal-soft panels, #0A0A0A ink for type and the primary button, app teal #0ECFBF as the single accent (marks and lines; teal-strong for text-level use), red only in the logo's i-dot and errors; soft 12/24/32px corners; Archivo SemiBold over Archivo Light like the book cover, Inter body, IBM Plex Mono only for codes and years.
 STORY: The reader learns what EioS is, meets Michael, sees the video comes with the book, unlocks it with the book code, picks one of 13 languages, watches, then visits the official site.
-FIRST VIEWPORT: 60/40 grid. Left: two-weight H1, subline, black "Access my video" button with the red bar breaking its top edge, text link "What is EioS?". Right: the real cover standing in a black frame it breaks out of.
-FORM: brand-pinned world plus briefing-pinned structure (V4, sections 01-08); concept-seed not run because both are pinned, skip confirmed by the user on 2026-10-24; seed key: n/a (user-confirmed).
+FIRST VIEWPORT: 7/5 grid. Left: two-weight H1, lead, black "Unlock my video" button with a teal arrow, text link "What is EioS?", two reassurance pills. Right: the real cover breaking out of a soft teal panel.
+FORM: v2 revision set by the client brief (2026-10-24: more elegant, less depressing, harmonious proportions, accent #0ECFBF); brand mark, type families, content and structure kept; no concept roll (skip confirmed by the user on 2026-10-24); seed key: n/a.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
 -->`;
 

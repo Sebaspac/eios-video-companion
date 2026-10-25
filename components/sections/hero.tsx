@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, Check } from "lucide-react";
 
 import { BookMockup } from "@/components/brand/book-mockup";
 import { WithBookTitle } from "@/components/brand/book-title";
@@ -14,24 +14,31 @@ const copy = content.hero;
 const delay = (ms: number) => ({ animationDelay: `${ms}ms` });
 
 /** No single-word last line: bind the last two words with a no-break space. */
-const noOrphan = (text: string) => text.replace(/ (?=\S+$)/, " ");
+const noOrphan = (text: string) => text.replace(/ (?=\S+$)/, " ");
 
+/*
+ * Desktop: text in columns 1–7, the book panel in 8–12 (the page's shared
+ * 12-column grid, 32px gaps), centred against each other. At 1440px the
+ * panel is ~456px wide with a ~297px book, so text and visual carry a
+ * similar optical weight.
+ */
 export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
       className="page-container pt-[clamp(2.5rem,6vw,6rem)] pb-[var(--section-y)]"
     >
-      <div className="grid items-center gap-y-16 lg:grid-cols-12 lg:gap-x-12">
+      <div className="grid items-center gap-y-16 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-7">
           {/*
            * Two weights, echoing the cover's bold „ANGST?“ over light „UND WEG!“.
-           * If the bold line has to wrap on a narrow phone, the no-break space
+           * If the strong line has to wrap on a narrow phone, the no-break space
            * gives "Your / companion video" instead of an orphaned "video".
-           * lg+: one bold line (at 1024–1065px it may run ≤11px into the 48px gap).
+           * lg+: one semibold line, ≈466px at 1024px and ≈514px at 52px, inside
+           * a 547–652px column.
            */}
           <h1 id="hero-title" className="text-display">
-            <span className="block font-bold text-ink lg:whitespace-nowrap">
+            <span className="block font-semibold text-ink lg:whitespace-nowrap">
               {noOrphan(copy.titleStrong)}
             </span>{" "}
             <span className="mt-1 block font-light text-ink-soft">
@@ -59,16 +66,19 @@ export function Hero() {
               </Button>
             </div>
 
-            {/* Each separator is glued to the end of its item, so a wrapped line never starts with "·". */}
-            <ul className="mt-5 flex flex-wrap gap-x-2 gap-y-1 text-caption text-ink-muted">
-              {copy.reassurance.map((item, index) => (
-                <li key={item} className="whitespace-nowrap">
+            {/* Calm pills; role="list" keeps the list semantics Safari drops with list-style: none. */}
+            <ul role="list" className="mt-6 flex flex-wrap gap-2">
+              {copy.reassurance.map((item) => (
+                <li
+                  key={item}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-teal-soft px-3 py-1 text-caption whitespace-nowrap text-ink-soft"
+                >
+                  <Check
+                    aria-hidden="true"
+                    strokeWidth={2}
+                    className="size-3.5 shrink-0 text-teal-strong"
+                  />
                   {item}
-                  {index < copy.reassurance.length - 1 && (
-                    <span aria-hidden="true" className="ml-2">
-                      ·
-                    </span>
-                  )}
                 </li>
               ))}
             </ul>

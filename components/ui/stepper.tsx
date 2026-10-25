@@ -1,6 +1,7 @@
 // Stepper from Origin UI <https://originui.com> · MIT
-// Sourced via 21st.dev. Re-skinned for EioS: square indicators, ink fills,
-// the red logo bar flush with the active indicator's top edge.
+// Sourced via 21st.dev. Re-skinned for EioS (v2, after the 21st "Basic
+// Stepper"): 32px circular indicators with Inter tabular numerals, joined by
+// 2px rounded connectors that turn app-teal once a step is complete.
 
 "use client";
 
@@ -9,7 +10,6 @@ import { Slot } from "radix-ui";
 import * as React from "react";
 import { createContext, useContext } from "react";
 
-import { SignalMark } from "@/components/brand/signal-mark";
 import { cn } from "@/lib/utils";
 
 // Types
@@ -199,13 +199,16 @@ function StepperTrigger({
 // StepperIndicator
 interface StepperIndicatorProps extends React.HTMLAttributes<HTMLDivElement> {
   asChild?: boolean;
-  /** Show the red logo bar on the active step. Turn off while another red CTA is on screen. */
-  mark?: boolean;
 }
 
+/*
+ * Upcoming: paper disc with a 1px line-strong ring and an ink-muted numeral.
+ * Active: teal-deep disc, paper numeral. Completed: app-teal disc with a
+ * teal-deep check. Colours cross-fade in 300ms; the numeral and the check
+ * swap with a short scale (both collapse to opacity under reduced motion).
+ */
 function StepperIndicator({
   asChild = false,
-  mark = true,
   className,
   children,
   ...props
@@ -215,7 +218,9 @@ function StepperIndicator({
   return (
     <span
       className={cn(
-        "relative flex size-8 shrink-0 items-center justify-center border border-ink/40 font-mono text-data text-ink-muted transition-[background-color,border-color,color] duration-300 ease-out-quart data-[state=active]:border-ink data-[state=active]:bg-ink data-[state=active]:text-paper data-[state=completed]:border-ink data-[state=completed]:bg-ink data-[state=completed]:text-paper",
+        "relative flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong bg-paper font-sans text-[0.875rem] leading-none font-medium text-ink-muted tabular-nums transition-[background-color,border-color,color] duration-300 ease-out-quart",
+        "data-[state=active]:border-teal-deep data-[state=active]:bg-teal-deep data-[state=active]:text-paper",
+        "data-[state=completed]:border-teal data-[state=completed]:bg-teal data-[state=completed]:text-teal-deep",
         className,
       )}
       data-slot="stepper-indicator"
@@ -233,7 +238,7 @@ function StepperIndicator({
             aria-hidden="true"
             className="absolute scale-0 opacity-0 transition-[opacity,scale] duration-300 group-data-[state=completed]/step:scale-100 group-data-[state=completed]/step:opacity-100"
             size={16}
-            strokeWidth={1.5}
+            strokeWidth={2}
           />
           {isLoading && (
             <span className="absolute transition-all">
@@ -244,11 +249,6 @@ function StepperIndicator({
                 strokeWidth={1.5}
               />
             </span>
-          )}
-          {/* Flush with the outer top edge (-top-px cancels the border); short and tucked into the
-              top-left corner, so it ends above the numeral and sits to its left, never touching it. */}
-          {mark && state === "active" && (
-            <SignalMark className="absolute -top-px left-1 h-[30%] w-1" />
           )}
         </>
       )}
@@ -299,7 +299,7 @@ function StepperSeparator({
     <div
       aria-hidden="true"
       className={cn(
-        "bg-ink/25 transition-colors duration-300 group-data-[orientation=horizontal]/stepper:h-px group-data-[orientation=vertical]/stepper:h-12 group-data-[orientation=horizontal]/stepper:w-full group-data-[orientation=vertical]/stepper:w-px group-data-[orientation=horizontal]/stepper:flex-1 group-data-[state=completed]/step:bg-ink",
+        "rounded-full bg-line-strong transition-colors duration-300 ease-out-quart group-data-[orientation=horizontal]/stepper:h-0.5 group-data-[orientation=vertical]/stepper:h-12 group-data-[orientation=horizontal]/stepper:w-full group-data-[orientation=vertical]/stepper:w-0.5 group-data-[orientation=horizontal]/stepper:flex-1 group-data-[state=completed]/step:bg-teal",
         className,
       )}
       data-slot="stepper-separator"

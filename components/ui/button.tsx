@@ -4,24 +4,22 @@ import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 /**
- * shadcn/ui Button, re-tuned to the EioS system rules (brand book p. 13):
- * primary = black with white type, square corners, 44px minimum target.
- * `signal` adds the red logo bar, flush with the top edge as in the wordmark — at most one per screen.
- * Like the logo's i-bar over its stem, the bar's left edge sits on the label's
- * first letter: it uses the size's inline padding, and signal buttons align
- * their label to the start so this also holds when they are full width.
+ * shadcn/ui Button, re-tuned to the EioS system (v2, elegant/light):
+ * primary = ink with white type, soft 12px radius, 44px minimum target,
+ * deep-teal hover. `signal` marks the page's primary action: its icon
+ * (arrow) turns app-teal — at most one per screen.
  */
 const buttonVariants = cva(
-  "relative inline-flex shrink-0 items-center justify-center gap-2.5 font-sans font-medium whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 ease-out-quart active:translate-y-px disabled:pointer-events-none disabled:opacity-45 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[1.125em]",
+  "relative inline-flex shrink-0 items-center justify-center gap-2.5 rounded-md font-sans font-medium whitespace-nowrap transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-out-quart active:translate-y-px disabled:pointer-events-none disabled:opacity-45 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[1.125em]",
   {
     variants: {
       variant: {
-        default: "bg-ink text-paper hover:bg-ink-soft",
+        default: "bg-ink text-paper hover:bg-teal-deep",
         outline:
-          "border border-ink bg-transparent text-ink hover:bg-ink hover:text-paper",
-        inverse: "bg-paper text-ink hover:bg-surface-muted",
-        ghost: "text-ink hover:bg-surface-muted",
-        link: "h-auto px-0 text-ink underline decoration-1 underline-offset-[0.3em] hover:decoration-2",
+          "border border-line-strong bg-paper text-ink hover:border-teal-strong hover:bg-teal-soft",
+        inverse: "bg-paper text-ink hover:bg-teal-soft",
+        ghost: "text-ink hover:bg-teal-soft",
+        link: "h-auto rounded-none px-0 text-ink underline decoration-teal decoration-2 underline-offset-[0.35em] hover:decoration-teal-strong",
       },
       size: {
         default: "h-11 px-5 text-[0.9375rem]",
@@ -30,18 +28,11 @@ const buttonVariants = cva(
         icon: "size-11",
       },
       signal: {
-        // Height stops ~4px above the label's cap height, like the logo's i-bar
-        // above its stem; hidden while a request is pending (aria-busy).
-        true: "before:pointer-events-none before:absolute before:top-0 before:left-5 before:h-3 before:w-[5px] before:bg-signal before:content-[''] aria-busy:before:opacity-0",
+        true: "[&_svg]:text-teal",
         false: "",
       },
     },
-    compoundVariants: [
-      { variant: "link", className: "h-auto px-0" },
-      { signal: true, size: "default", className: "justify-start before:left-5" },
-      { signal: true, size: "sm", className: "justify-start before:left-4" },
-      { signal: true, size: "lg", className: "justify-start before:left-7 before:h-[17px]" },
-    ],
+    compoundVariants: [{ variant: "link", className: "h-auto px-0" }],
     defaultVariants: {
       variant: "default",
       size: "default",

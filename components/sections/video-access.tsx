@@ -15,6 +15,11 @@ const ACCESS_HINT_SCRIPT = `try{if(/(?:^|;\\s*)${ACCESS_HINT_COOKIE}=1(?:;|$)/.t
  * Video access: the page's destination and its largest content block.
  * Server shell (section, heading, intro); the code → language → player flow
  * is the client island inside.
+ *
+ * The panel is a calm teal-soft surface. On phones it is a full-bleed band
+ * (square corners) with the page gutter as its inner padding, so its content
+ * lines up with every other section and the stage keeps the full column
+ * width; from `sm` it sits inside the container with 32px corners.
  */
 export function VideoAccess() {
   return (
@@ -23,7 +28,7 @@ export function VideoAccess() {
         {/* data-access-hint is added by the inline script before hydration. */}
         <div
           suppressHydrationWarning
-          className="group/access bg-surface-muted px-5 py-10 sm:p-10 lg:p-16"
+          className="group/access rounded-xl bg-teal-soft py-10 max-sm:-mx-(--gutter) max-sm:rounded-none max-sm:px-(--gutter) sm:rounded-2xl sm:p-10 lg:p-16"
         >
           <script dangerouslySetInnerHTML={{ __html: ACCESS_HINT_SCRIPT }} />
           <AccessFlow

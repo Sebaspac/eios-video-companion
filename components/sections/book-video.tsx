@@ -28,27 +28,38 @@ export function BookVideo() {
           <WithBookTitle text={book.title} />
         </h2>
 
-        <div className="mt-10 lg:col-span-6 lg:col-start-1 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:self-center">
+        <div className="mt-10 lg:col-span-5 lg:col-start-1 lg:row-span-5 lg:row-start-1 lg:mt-0 lg:self-center">
           {/*
-           * The sm book is a fixed 180×286px; on the real cover the author line
-           * ends at 92.4% of the height (~264px). The tile crosses the book's
-           * lower edge across ~92–100px of its width but only ~11–13px of its
-           * height, inside the blank bottom margin, so every line of the cover
-           * stays visible. The wrapper's padding reserves the overhang: 268px
-           * wide on phones, so nothing overflows at 360px. Centred at every size.
+           * Cluster, sized to carry the same weight as the copy:
+           * phones: book 180×286 + tile 220×124 → 280×398 (fits 320px screens);
+           * sm+: book 220×350 + tile 280×158 → 420×494.
+           * On the real cover the author line ends at 92.4% of the height, so
+           * the bottom ~7.6% (22px / 27px) is blank. The tile crosses the
+           * book's lower edge by only ~12px / ~14px, inside that blank margin,
+           * so every line of the cover stays visible. The wrapper's right and
+           * bottom padding reserve the tile's overhang. Centred on phones and
+           * tablets; from lg it starts at the track edge like every other visual.
            */}
-          <div className="relative mx-auto w-fit pr-22 pb-22 sm:pr-30 sm:pb-28 lg:pr-35 lg:pb-31">
-            <BookMockup size="sm" />
+          <div className="relative mx-auto w-fit pr-25 pb-28 sm:pr-50 sm:pb-36 lg:mx-0">
+            <BookMockup size="sm" className="w-[180px] sm:w-[220px]" />
 
+            {/* Focus ring drawn inside the dark tile, where app-teal reads clearly. */}
             <a
               href="#access"
               aria-label={book.tileLabel}
-              className="group absolute right-0 bottom-0 aspect-video w-[180px] bg-ink text-paper shadow-[0_22px_44px_-24px_rgba(10,10,10,0.45)] sm:w-[220px] lg:w-[240px]"
+              className="group absolute right-0 bottom-0 z-10 aspect-video w-[220px] rounded-xl bg-teal-deep text-paper shadow-lift focus-visible:outline-teal focus-visible:-outline-offset-4 sm:w-[280px]"
             >
-              <Logo decorative className="absolute top-3 left-3 h-4 w-auto" />
+              <Logo
+                decorative
+                className="absolute top-3 left-3 h-4 w-auto sm:top-4 sm:left-4 sm:h-5"
+              />
               <span className="absolute inset-0 flex items-center justify-center">
-                <span className="flex size-12 items-center justify-center border border-paper transition-colors duration-200 ease-out-quart group-hover:bg-paper group-hover:text-ink group-focus-visible:bg-paper group-focus-visible:text-ink lg:size-14">
-                  <Play aria-hidden="true" strokeWidth={1.5} className="size-5" />
+                <span className="flex size-14 items-center justify-center rounded-full bg-teal text-teal-deep transition-[background-color,scale] duration-200 ease-out-quart group-hover:bg-paper group-focus-visible:bg-paper motion-safe:group-hover:scale-[1.04] motion-safe:group-focus-visible:scale-[1.04]">
+                  <Play
+                    aria-hidden="true"
+                    strokeWidth={1.75}
+                    className="ml-0.5 size-6 fill-current"
+                  />
                 </span>
               </span>
             </a>
@@ -66,19 +77,19 @@ export function BookVideo() {
 
         <ul
           role="list"
-          className="mt-10 grid gap-6 sm:grid-cols-2 lg:col-span-6 lg:col-start-7 lg:row-start-4"
+          className="mt-10 grid gap-6 sm:grid-cols-2 lg:col-span-6 lg:grid-cols-1 xl:grid-cols-2 lg:col-start-7 lg:row-start-4"
         >
           {book.features.map((label, index) => {
             const Icon = FEATURE_ICONS[index] ?? BookOpen;
             return (
               <li
                 key={label}
-                className="flex items-start gap-3 border-t border-ink pt-4"
+                className="flex items-start gap-3 border-t border-line pt-4"
               >
                 <Icon
                   aria-hidden="true"
                   strokeWidth={1.5}
-                  className="mt-0.5 size-5 shrink-0 text-ink"
+                  className="mt-0.5 size-5 shrink-0 text-teal-strong"
                 />
                 <span className="font-sans font-semibold text-ink">
                   <WithBookTitle text={label} />

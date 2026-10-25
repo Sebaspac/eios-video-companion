@@ -1,5 +1,4 @@
 import { WithBookTitle } from "@/components/brand/book-title";
-import { Logo } from "@/components/brand/Logo";
 import { NewTabIndicator, newTabProps } from "@/components/brand/new-tab";
 import { Button } from "@/components/ui/button";
 import { content } from "@/lib/content";
@@ -8,9 +7,10 @@ import { site } from "@/lib/site";
 const copy = content.explore;
 
 /*
- * Quiet closing band: two ink rules, content on the page grid.
- * The logo carries the only red here. The band sits directly above the
- * footer, so its bottom rule is the footer's divider (no bottom padding).
+ * Quiet closing panel on teal-soft: heading and sentence on the left, the
+ * button on the right, centred vertically (lg+); stacked below, with a
+ * full-width button on phones. No logo here: the footer's follows. No bottom
+ * padding: the footer's top padding sets the gap below the panel.
  */
 export function ExploreFurther() {
   return (
@@ -20,12 +20,8 @@ export function ExploreFurther() {
       className="pt-[calc(var(--section-y)*0.6)]"
     >
       <div className="page-container">
-        <div className="grid gap-8 border-y border-ink py-10 md:grid-cols-[auto_1fr] md:gap-x-10 md:py-12 lg:grid-cols-[auto_1fr_auto] lg:items-center">
-          <div>
-            <Logo decorative className="h-10 w-auto text-ink" />
-          </div>
-
-          <div>
+        <div className="flex flex-col items-start gap-8 rounded-xl bg-teal-soft p-8 md:p-12 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <div className="min-w-0">
             <h2 id="explore-title" className="text-h3">
               <WithBookTitle text={copy.title} />
             </h2>
@@ -37,7 +33,7 @@ export function ExploreFurther() {
           {/* Full width and allowed to wrap on phones, so 320px never scrolls sideways */}
           <Button
             asChild
-            className="w-full text-center max-sm:h-auto max-sm:min-h-11 max-sm:py-3 max-sm:whitespace-normal md:col-start-2 md:w-auto md:justify-self-start lg:col-start-auto"
+            className="w-full text-center max-sm:h-auto max-sm:min-h-11 max-sm:py-3 max-sm:whitespace-normal sm:w-auto"
           >
             <a href={site.links.official} {...newTabProps}>
               {copy.cta}

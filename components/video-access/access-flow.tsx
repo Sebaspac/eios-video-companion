@@ -428,10 +428,10 @@ export function AccessFlow({ header }: AccessFlowProps) {
 
   return (
     <>
-      <div className="grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-6">{header}</div>
-        <div className="lg:col-span-6 lg:self-end">
-          <AccessStepper activeStep={activeStep} showMark={unlocked} />
+      <div className="grid gap-8 xl:grid-cols-12">
+        <div className="xl:col-span-6">{header}</div>
+        <div className="xl:col-span-6 xl:self-end">
+          <AccessStepper activeStep={activeStep} />
         </div>
       </div>
 
@@ -486,8 +486,8 @@ export function AccessFlow({ header }: AccessFlowProps) {
         </div>
       </div>
 
-      {/* Edge to edge of the card on phones: the video is the page's largest element. */}
-      <div className="-mx-5 mt-8 sm:mx-0">
+      {/* On phones the panel itself runs edge to edge, so the stage keeps the full column width. */}
+      <div className="mt-8">
         <PlayerStage
           stage={stage}
           language={languageEntry}

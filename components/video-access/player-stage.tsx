@@ -65,9 +65,10 @@ function PosterMessage({
 /**
  * The fixed 16:9 stage. It renders at full size from the server on, and
  * only its content changes, so no state (or a restored session) moves the page.
- * Every non-playing state shares one poster: a hairline frame inside the
- * black ground, the white logo, and one message below it whose area has a
- * fixed height, so the logo never shifts between states.
+ * Every non-playing state shares one light poster (paper with a faint teal
+ * wash, 24px corners, soft lift): the logo and one message below it whose area
+ * has a fixed height, so the logo never shifts between states. Only a playing
+ * video turns the stage deep teal. No inner frame: space carries the composition.
  */
 export function PlayerStage({
   stage,
@@ -79,7 +80,20 @@ export function PlayerStage({
   const showPoster = stage !== "video";
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-ink text-paper">
+    <div
+      className={cn(
+        "relative isolate aspect-video w-full overflow-hidden rounded-xl shadow-lift transition-colors duration-500 ease-out-expo",
+        showPoster ? "bg-paper text-ink ring-1 ring-line" : "bg-teal-deep text-paper",
+      )}
+    >
+      <div
+        aria-hidden="true"
+        className={cn(
+          FADE,
+          "absolute inset-0 -z-10 bg-[radial-gradient(60%_75%_at_50%_45%,var(--color-teal-soft),transparent)]",
+          showPoster ? "opacity-100" : "opacity-0",
+        )}
+      />
       <div
         inert={!showPoster}
         className={cn(
@@ -88,20 +102,17 @@ export function PlayerStage({
           showPoster ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2.5 border border-paper/20 sm:inset-5"
-        />
-
-        <div className="relative flex w-full max-w-md flex-col items-center gap-3 sm:gap-6">
-          <Logo decorative className="h-9 w-auto text-paper sm:h-14" />
+        <div className="flex w-full max-w-md flex-col items-center gap-3 sm:gap-6">
+          <Logo decorative className="h-8 w-auto text-ink sm:h-10" />
 
           <div className="grid h-22 w-full justify-items-center *:[grid-area:1/1] sm:h-28">
             <PosterMessage
               active={stage === "locked"}
-              className="text-caption text-paper/80 sm:text-body"
+              className="text-caption text-ink-soft sm:text-body"
             >
-              <Lock aria-hidden="true" strokeWidth={1.5} className="size-4 sm:size-5" />
+              <span className="flex size-10 items-center justify-center rounded-full bg-teal-soft sm:size-12">
+                <Lock aria-hidden="true" strokeWidth={1.5} className="size-4 text-teal-strong sm:size-5" />
+              </span>
               <p>
                 <RichText text={copy.locked} />
               </p>
@@ -109,7 +120,7 @@ export function PlayerStage({
 
             <PosterMessage
               active={stage === "choose"}
-              className="text-caption text-paper/80 sm:text-body"
+              className="text-caption text-ink-soft sm:text-body"
             >
               <p>
                 <RichText text={copy.chooseLanguage} />
@@ -123,10 +134,10 @@ export function PlayerStage({
                 active={stage === "preparing"}
                 className="gap-1 sm:gap-2"
               >
-                <p className="text-caption font-medium text-paper sm:text-body">
+                <p className="text-caption font-medium text-ink sm:text-body">
                   <RichText text={copy.placeholderTitle(language.label)} />
                 </p>
-                <p className="text-data text-paper/70 sm:text-caption">
+                <p className="text-data text-ink-muted sm:text-caption">
                   <RichText text={copy.placeholderNote} />
                 </p>
               </PosterMessage>
@@ -134,7 +145,7 @@ export function PlayerStage({
 
             <PosterMessage
               active={stage === "error"}
-              className="gap-1 text-data text-paper/80 sm:text-body"
+              className="gap-1 text-data text-ink-soft sm:text-body"
             >
               <p>
                 <RichText text={errorMessage} />
@@ -143,7 +154,7 @@ export function PlayerStage({
                 type="button"
                 variant="link"
                 onClick={onRetry}
-                className="min-h-11 text-[0.875rem] font-normal text-paper"
+                className="min-h-11 text-[0.875rem] font-normal"
               >
                 {copy.retry}
               </Button>

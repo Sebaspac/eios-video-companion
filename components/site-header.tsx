@@ -118,8 +118,9 @@ export function SiteHeader() {
     <header
       ref={headerRef}
       className={cn(
-        "sticky top-0 z-50 h-[var(--header-h)] border-b border-line bg-paper transition-shadow duration-300 ease-out-quart",
-        scrolled && "shadow-[0_8px_24px_-20px_rgba(10,10,10,0.35)]"
+        "sticky top-0 z-50 h-[var(--header-h)] bg-paper transition-shadow duration-300 ease-out-quart",
+        // No hairline: a soft lift once the page scrolls, or above the open menu sheet.
+        (scrolled || open) && "shadow-soft"
       )}
     >
       <div className="page-container flex h-full items-center justify-between gap-8">
@@ -139,7 +140,7 @@ export function SiteHeader() {
                 <a
                   href={link.href}
                   aria-current={activeHref === link.href ? "true" : undefined}
-                  className="inline-flex h-11 items-center text-[0.9375rem] font-medium whitespace-nowrap text-ink decoration-1 underline-offset-[0.35em] hover:underline aria-[current=true]:underline"
+                  className="inline-flex h-11 items-center text-[0.9375rem] font-medium whitespace-nowrap text-ink decoration-teal decoration-2 underline-offset-[0.4em] hover:underline aria-[current=true]:underline aria-[current=true]:decoration-teal-strong"
                 >
                   {link.label}
                 </a>
@@ -185,7 +186,7 @@ export function SiteHeader() {
                 href={link.href}
                 aria-current={activeHref === link.href ? "true" : undefined}
                 onClick={() => close(false)}
-                className="flex h-16 items-center font-display text-h2 leading-none font-bold tracking-[-0.02em] text-ink decoration-2 underline-offset-[0.2em] aria-[current=true]:underline"
+                className="flex h-16 items-center font-display text-h2 leading-none font-semibold text-ink decoration-teal-strong decoration-2 underline-offset-[0.2em] aria-[current=true]:underline"
               >
                 {link.label}
               </a>
@@ -200,12 +201,12 @@ export function SiteHeader() {
               <ArrowDown aria-hidden="true" strokeWidth={1.5} />
             </a>
           </Button>
-          {/* Start-aligned like the signal button above, so both labels share one edge. */}
+          {/* Centred like the signal button above, so both mobile actions read as one pair. */}
           <Button
             asChild
             size="lg"
             variant="outline"
-            className="w-full justify-start"
+            className="w-full"
           >
             <a
               href={site.links.official}
@@ -233,7 +234,8 @@ function MobileMenu({
 }) {
   if (!open || typeof document === "undefined") return null;
 
-  // Sits below the header, whose hairline already divides the two.
+  // A full paper sheet below the header (not a floating surface, so square);
+  // the header's soft shadow divides the two.
   return createPortal(
     <nav
       ref={panelRef}

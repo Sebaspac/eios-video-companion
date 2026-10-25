@@ -113,7 +113,7 @@ The gate is enforced on the server. Video URLs never reach the browser until a c
 ```
 app/            layout (fonts, metadata, direction contract), page, globals.css, icons, api/access
 components/
-  brand/        Logo, BookMockup, SignalMark (red logo bar), new-tab helpers
+  brand/        Logo, BookMockup, book-title (WithBookTitle/RichText), new-tab helpers
   sections/     hero, about-eios (+ step-schema), founder, book-video, video-access, explore-further
   video-access/ client flow: code form, language select, stepper, player stage
   ui/           shadcn / 21st.dev primitives, adapted to the EioS tokens
@@ -122,4 +122,4 @@ lib/            site config, access helpers, cn()
 
 ## Design rules (short version)
 
-White ground, ink `#0A0A0A`, red `#FE0101` only as the logo bar (primary CTA, active step) and never as text. Square corners throughout. Black frames echo the logo frame. Archivo for headlines, Inter for body, IBM Plex Mono only for data (code, steps, years). The full system is in [DESIGN.md](DESIGN.md).
+White ground with soft teal-soft panels (`#E6F8F6`). Ink `#0A0A0A` for type and the primary button. App teal `#0ECFBF` is the accent: fills, lines and marks only, never text on white. `teal-strong` `#08776F` is for links, focus, icons and small text. Red `#FE0101` appears only in the logo's i-dot and in error states. Corners are soft: 12px for controls, 24px for surfaces, 32px for the access panel. Shadows are teal-tinted and reserved for lifted objects (`shadow-soft`, `shadow-lift`). Archivo SemiBold for headlines, Inter for body, IBM Plex Mono only for codes and years. The full system is in [DESIGN.md](DESIGN.md).

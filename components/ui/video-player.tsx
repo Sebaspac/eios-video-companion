@@ -1,7 +1,9 @@
 // Video Player from Hirael <https://hirael.com/components/display/video-player>
 // MIT · Mohammad Shehadeh · https://github.com/MohammadShehadeh/hirael
 // Sourced via 21st.dev (@mohammadshehadeh/video-player).
-// EioS skin: dark square player (ink ground, white controls, red focus mark).
+// EioS skin (v2): deep-teal ground (black only in full screen), white
+// controls as 44px circular buttons on a deep-teal scrim, app-teal progress
+// and teal focus rings on dark.
 // Player logic is unchanged from the original, except the idle fade of the
 // controls: a CSS opacity transition instead of motion's animate().
 
@@ -267,7 +269,7 @@ const VideoPlayer = ({
         data-idle="false"
         tabIndex={-1}
         className={cn(
-          "group/video-player relative overflow-hidden bg-ink text-paper outline-none data-[idle=true]:cursor-none",
+          "group/video-player relative overflow-hidden bg-teal-deep text-paper outline-none data-[idle=true]:cursor-none [&:fullscreen]:bg-ink",
           className,
         )}
         {...props}
@@ -335,7 +337,7 @@ const VideoPlayerControls = ({
     <div
       data-slot="video-player-controls"
       className={cn(
-        "absolute inset-x-0 bottom-0 flex items-center gap-1 bg-linear-to-t from-ink/85 to-transparent px-1.5 pt-10 pb-1.5 sm:px-2 sm:pb-2",
+        "absolute inset-x-0 bottom-0 flex items-center gap-1 bg-linear-to-t from-teal-deep/90 via-teal-deep/45 to-transparent px-1.5 pt-10 pb-1.5 sm:px-3 sm:pb-2.5",
         "transition-opacity duration-300 ease-out group-data-[idle=true]/video-player:pointer-events-none group-data-[idle=true]/video-player:opacity-0",
         className,
       )}
@@ -344,12 +346,13 @@ const VideoPlayerControls = ({
   );
 };
 
+// 44px circular icon buttons; on dark the focus outline switches to app-teal.
 const controlButton =
-  "size-11 text-paper hover:bg-paper/10 hover:text-paper [&_svg:not([class*='size-'])]:size-5";
+  "size-11 rounded-full text-paper hover:bg-paper/10 hover:text-paper focus-visible:outline-teal [&_svg:not([class*='size-'])]:size-5";
 
-// Dark theme for the shared Slider: faint white track, white range, white square thumb.
+// Dark theme for the shared Slider: faint white track, app-teal range, borderless white thumb.
 const darkSlider =
-  "**:data-[slot=slider-track]:bg-paper/25 **:data-[slot=slider-range]:bg-paper **:data-[slot=slider-thumb]:border-paper **:data-[slot=slider-thumb]:bg-paper";
+  "**:data-[slot=slider-track]:bg-paper/25 **:data-[slot=slider-range]:bg-teal **:data-[slot=slider-thumb]:border-transparent **:data-[slot=slider-thumb]:bg-paper";
 
 const VideoPlayerPlay = ({
   className,
@@ -397,7 +400,7 @@ const VideoPlayerSeek = ({
       <div
         aria-hidden
         data-slot="video-player-buffered"
-        className="pointer-events-none absolute inset-s-0 top-1/2 h-1 w-full origin-left -translate-y-1/2 bg-paper/30 rtl:origin-right"
+        className="pointer-events-none absolute inset-s-0 top-1/2 h-1 w-full origin-left -translate-y-1/2 rounded-full bg-paper/30 rtl:origin-right"
         style={{ scale: `${bufferedPct / 100} 1` }}
       />
       <Slider

@@ -6,65 +6,39 @@ import { cn } from "@/lib/utils";
 
 const STEP_COUNT = 14;
 const COLUMNS = 7;
-/** Delay between neighbouring cells as the reading head moves on (ms). */
+/** Delay between neighbouring stations as the reading head moves on (ms). */
 const STAGGER_MS = 90;
-/** How long each cell stays filled (ms). */
+/** How long each station stays filled (ms). */
 const HOLD_MS = 280;
-
-type Side = "left" | "right" | "top" | "bottom";
 
 type Cell = {
   step: number;
   row: 1 | 2;
   column: number;
-  /** Cell edge where the path comes in (null at the start). */
-  from: Side | null;
-  /** Cell edge where the path leaves (null at the end). */
-  to: Side | null;
 };
 
 /*
  * Snake order: 01→07 left to right, then 08 (under 07) back to 14 (under 01),
- * so one continuous line can run through every cell in sequence.
+ * so one continuous line can run through every station in sequence.
  */
 const CELLS: Cell[] = Array.from({ length: STEP_COUNT }, (_, i) => {
   const step = i + 1;
   const firstRow = step <= COLUMNS;
-  let from: Side | null = firstRow ? "left" : "right";
-  let to: Side | null = firstRow ? "right" : "left";
-  if (step === 1) from = null;
-  if (step === COLUMNS) to = "bottom";
-  if (step === COLUMNS + 1) from = "top";
-  if (step === STEP_COUNT) to = null;
   return {
     step,
     row: firstRow ? 1 : 2,
     column: firstRow ? step : 2 * COLUMNS + 1 - step,
-    from,
-    to,
   };
 });
 
 /*
- * Line segments from a cell edge to the station (the square around the step
- * number, sized by --station on the list). Cells have no walls, so
- * neighbouring segments join into one continuous path.
+ * The path in cell units (7×2 square cells): through the centres of 01→07,
+ * down to 08, back to 14. Corners and ends sit under the opaque stations,
+ * so only the connectors between neighbouring circles show.
  */
-const SEGMENT: Record<Side, string> = {
-  left: "top-1/2 left-0 h-px w-[calc(50%-var(--station)/2)]",
-  right: "top-1/2 right-0 h-px w-[calc(50%-var(--station)/2)]",
-  top: "top-0 left-1/2 h-[calc(50%-var(--station)/2)] w-px",
-  bottom: "bottom-0 left-1/2 h-[calc(50%-var(--station)/2)] w-px",
-};
+const PATH_D = `M0.5 0.5H${COLUMNS - 0.5}V1.5H0.5`;
 
-/*
- * Into the filled terminal square at 14 the line stops 7px short, the same
- * visual gap the other connectors leave before their numerals.
- */
-const TERMINAL_SEGMENT =
-  "top-1/2 right-0 h-px w-[calc(50%-var(--station)/2-7px)]";
-
-/** Splits "14 steps · one fixed order" so only the figure is set in mono (data), the prose in Inter. */
+/** Splits "14 steps · one fixed order" so the figure can be set apart from the prose. */
 function splitData(text: string) {
   const [figure = text, ...rest] = text.split(" · ");
   return { figure, prose: rest.join(" · ") };
@@ -76,22 +50,21 @@ type StepSchemaProps = {
   caption: string;
   data: string;
   note: string;
-  /** Screen-reader prefix per cell, read as "Step 1". Not in lib/content.ts yet. */
+  /** Screen-reader prefix per station, read as "Step 1". Not in lib/content.ts yet. */
   stepLabel?: string;
 };
 
 /**
- * The logo's frame holding the 14 steps as one path. The 7×2 cells are an
- * invisible layout grid: the only lines are the 2px outer frame and the
- * snake path. Structure only: the step names are not published, so none
- * are shown or invented here. The red bar on 01 marks the start the way
- * the i-bar breaks the logo frame; 14 is the terminal: the line arrives with
- * an arrowhead at a filled ink square.
+ * The 14 EioS steps as one path on a soft teal panel. The 7×2 cells are an
+ * invisible layout grid; the only marks are the circular stations and the
+ * 2px teal line joining them in snake order. Structure only: the step names
+ * are not published, so none are shown or invented here. 01 (start) is a
+ * teal station, 14 (end) a deep-teal one.
  *
  * Motion: the first time the figure scrolls into view, a reading head passes
- * along the path, briefly filling an ink square behind each number, and the
- * schema returns to its static state. Skipped under prefers-reduced-motion;
- * the static schema renders without JavaScript.
+ * along the path, briefly tinting each station, and the schema returns to
+ * its static state. Skipped under prefers-reduced-motion; the static schema
+ * renders without JavaScript.
  *
  * Strings come in as props from the server section (lib/content.ts), so the
  * copy object stays out of the client bundle.
@@ -105,7 +78,7 @@ export function StepSchema({
 }: StepSchemaProps) {
   const figureRef = useRef<HTMLElement>(null);
   const dataParts = splitData(data);
-  // Bitmask of the cells the reading head currently fills (bit i = step i + 1).
+  // Bitmask of the stations the reading head currently fills (bit i = step i + 1).
   const [lit, setLit] = useState(0);
 
   useEffect(() => {
@@ -145,99 +118,78 @@ export function StepSchema({
   }, []);
 
   return (
-    <figure ref={figureRef} className="w-full max-w-xl">
-      <ol
-        role="list"
-        aria-label={label}
-        /* Station: 24px with 13px numerals in the 44px cells at 360px; 32px with 16px numerals from sm. */
-        className="grid grid-cols-7 border-2 border-ink bg-paper [--station:1.5rem] sm:[--station:2rem]"
-      >
-        {CELLS.map(({ step, row, column, from, to }, i) => {
-          const isEnd = step === STEP_COUNT;
-          return (
-            <li
-              key={step}
-              style={{ gridRow: row, gridColumn: column }}
-              data-lit={lit & (1 << i) ? "" : undefined}
-              className="group relative aspect-square text-ink"
-            >
-              <span aria-hidden="true">
-                {/* Station square: the reading head briefly fills it; at 14 it stays filled as the terminal. */}
+    <figure
+      ref={figureRef}
+      className="w-full max-w-[460px] rounded-xl bg-teal-soft p-6 sm:p-8 lg:max-w-none lg:p-10"
+    >
+      {/* Station: 28px with 13px numerals on phones, 36px with 16px numerals from sm. */}
+      <div className="relative [--station:1.75rem] sm:[--station:2.25rem]">
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox={`0 0 ${COLUMNS} 2`}
+          preserveAspectRatio="none"
+          className="absolute inset-0 size-full overflow-visible text-teal"
+        >
+          <path
+            d={PATH_D}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+
+        <ol
+          role="list"
+          aria-label={label}
+          className="relative grid grid-cols-7"
+        >
+          {CELLS.map(({ step, row, column }, i) => {
+            const isStart = step === 1;
+            const isEnd = step === STEP_COUNT;
+            const isWaypoint = !isStart && !isEnd;
+            return (
+              <li
+                key={step}
+                style={{ gridRow: row, gridColumn: column }}
+                data-lit={isWaypoint && lit & (1 << i) ? "" : undefined}
+                className="group relative aspect-square"
+              >
                 <span
+                  aria-hidden="true"
                   className={cn(
-                    "absolute top-1/2 left-1/2 size-[var(--station)] -translate-1/2 bg-ink",
-                    !isEnd &&
-                      "opacity-0 transition-opacity duration-300 ease-out-expo group-data-lit:opacity-100 group-data-lit:duration-100"
-                  )}
-                />
-
-                {from ? (
-                  <span
-                    className={cn(
-                      "absolute bg-ink",
-                      isEnd ? TERMINAL_SEGMENT : SEGMENT[from]
-                    )}
-                  />
-                ) : null}
-                {to ? (
-                  <span className={cn("absolute bg-ink", SEGMENT[to])} />
-                ) : null}
-
-                {step === 1 ? (
-                  // Start: red bar flush with the frame's outer top edge, the
-                  // 2px frame cut by a 2px paper gap either side (logo grammar).
-                  <span className="absolute -top-[2px] left-1/2 -translate-x-1/2">
-                    <span className="absolute top-0 left-1/2 h-[2px] w-[9px] -translate-x-1/2 bg-paper" />
-                    <span className="relative block h-3 w-[5px] bg-signal" />
-                  </span>
-                ) : null}
-
-                {isEnd ? (
-                  // End: arrowhead where the incoming line meets the terminal square.
-                  <svg
-                    viewBox="0 0 6 9"
-                    className="absolute top-[calc(50%-4px)] left-[calc(50%+var(--station)/2+6px)] h-[9px] w-[6px] overflow-visible"
-                  >
-                    <path
-                      d="M5.5 0.5 1 4.5l4.5 4"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1"
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  </svg>
-                ) : null}
-
-                <span
-                  className={cn(
-                    "absolute inset-0 flex items-center justify-center font-mono text-data leading-none sm:text-data-lg",
-                    isEnd
-                      ? "text-paper"
-                      : "transition-colors duration-300 ease-out-expo group-data-lit:text-paper group-data-lit:duration-100"
+                    "absolute top-1/2 left-1/2 flex size-(--station) -translate-1/2 items-center justify-center rounded-full font-sans text-data leading-none font-medium tabular-nums sm:text-data-lg",
+                    isStart && "bg-teal text-teal-deep",
+                    isEnd && "bg-teal-deep text-paper",
+                    isWaypoint &&
+                      "border border-line-strong bg-paper text-ink-soft transition-[background-color,border-color,color] duration-300 ease-out-expo group-data-lit:border-teal group-data-lit:bg-teal-tint group-data-lit:text-ink group-data-lit:duration-100"
                   )}
                 >
                   {String(step).padStart(2, "0")}
                 </span>
-              </span>
-              <span className="sr-only">
-                {stepLabel} {step}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
+                <span className="sr-only">
+                  {stepLabel} {step}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
 
-      <figcaption className="mt-4">
+      <figcaption className="mt-6 sm:mt-8">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <span className="font-medium text-ink">{caption}</span>
-          <span className="text-caption text-ink-muted">
-            <span className="font-mono text-data">{dataParts.figure}</span>
+          <span className="text-caption text-ink-soft">
+            <span className="font-sans font-semibold text-ink tabular-nums">
+              {dataParts.figure}
+            </span>
             {dataParts.prose ? ` · ${dataParts.prose}` : null}
           </span>
         </div>
-        <p className="mt-2 text-caption text-ink-muted">
-          {note}
-        </p>
+        <p className="mt-2 text-caption text-ink-muted">{note}</p>
       </figcaption>
     </figure>
   );

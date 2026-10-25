@@ -10,7 +10,10 @@ type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
 }
 
 /**
- * shadcn/ui Slider, EioS skin: thin square track, square thumb.
+ * shadcn/ui Slider, EioS skin (v2): 4px rounded track, app-teal range,
+ * 14px white circular thumb; keyboard focus swaps the global outline for a
+ * 3px app-teal ring around the thumb (built for dark grounds such as the
+ * video player, which also tints the track via its own classes).
  * Radix names the Thumb (role="slider"), not the Root, so `aria-label` /
  * `aria-labelledby` passed to <Slider> are forwarded to every thumb.
  */
@@ -51,13 +54,13 @@ function Slider({
       <SliderPrimitive.Track
         data-slot="slider-track"
         className={cn(
-          "relative grow overflow-hidden bg-ink/20 data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1"
+          "relative grow overflow-hidden rounded-full bg-line-strong data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1"
         )}
       >
         <SliderPrimitive.Range
           data-slot="slider-range"
           className={cn(
-            "absolute bg-ink data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
+            "absolute rounded-full bg-teal data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
           )}
         />
       </SliderPrimitive.Track>
@@ -72,7 +75,7 @@ function Slider({
               ? getValueText(_values[index], index)
               : undefined
           }
-          className="block size-3.5 shrink-0 border border-ink bg-paper transition-[transform,background-color] duration-150 hover:scale-110 disabled:pointer-events-none disabled:opacity-50"
+          className="block size-3.5 shrink-0 rounded-full border border-line-strong bg-paper shadow-soft transition-[scale,box-shadow] duration-150 ease-out-quart hover:scale-110 focus-visible:ring-3 focus-visible:ring-teal focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
         />
       ))}
     </SliderPrimitive.Root>

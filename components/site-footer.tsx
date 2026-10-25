@@ -16,7 +16,7 @@ const FOOTER_LINKS = [
 ] as const;
 
 export function SiteFooter() {
-  // No top border: the Explore band's ink rule directly above is the single divider.
+  // No top border: the Explore panel directly above already closes the page content.
   return (
     <footer className="bg-paper pt-10 pb-12 md:pt-12 md:pb-16">
       <div className="page-container">
@@ -31,7 +31,7 @@ export function SiteFooter() {
                   <a
                     href={link.href}
                     {...(link.external ? newTabProps : {})}
-                    className="inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] text-ink decoration-1 underline-offset-[0.3em] hover:underline"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] text-ink decoration-teal decoration-2 underline-offset-[0.35em] hover:underline"
                   >
                     {link.label}
                     {link.external && (

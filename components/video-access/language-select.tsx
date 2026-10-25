@@ -30,7 +30,9 @@ type LanguageSelectProps = {
 /**
  * Language picker for the video file (the page itself stays in English).
  * Each option shows the English name plus the endonym, marked up with its
- * own `lang`/`dir`, so readers can find their language in their own script.
+ * own `lang`/`dir`, so readers can find their language in their own script
+ * (Arabic and Urdu run right to left inside their own span). The endonym
+ * stays ink-muted on the teal-soft highlight (6.4:1).
  */
 export function LanguageSelect({
   triggerId,
@@ -72,7 +74,7 @@ export function LanguageSelect({
                 <span
                   lang={language.code}
                   dir={"dir" in language ? language.dir : undefined}
-                  className="truncate font-normal text-ink-muted in-data-[highlighted]:text-paper/75"
+                  className="truncate font-normal text-ink-muted"
                 >
                   {language.native}
                 </span>

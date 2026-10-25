@@ -167,10 +167,11 @@ export function CodeForm({
               role="alert"
               className="flex items-start gap-2 text-ink"
             >
+              {/* Red only on the field border and this icon; the message itself stays ink. */}
               <AlertCircle
                 aria-hidden="true"
                 strokeWidth={1.5}
-                className="mt-[0.15em] size-4 shrink-0"
+                className="mt-[0.15em] size-4 shrink-0 text-signal"
               />
               <div>
                 <p>
@@ -182,7 +183,7 @@ export function CodeForm({
                     <a
                       href={site.links.contact}
                       {...newTabProps}
-                      className="inline-flex items-center gap-1 font-medium text-ink underline decoration-1 underline-offset-[0.3em] hover:decoration-2"
+                      className="inline-flex items-center gap-1 font-medium text-ink underline decoration-teal decoration-2 underline-offset-[0.3em] transition-[text-decoration-color] duration-200 hover:decoration-teal-strong"
                     >
                       {copy.errors.notRecognisedHelpLink}
                       <NewTabIndicator />
@@ -250,14 +251,14 @@ const ACCEPTED_GRID = "grid gap-x-3 gap-y-2 sm:grid-cols-[minmax(0,1fr)_auto]";
 const ACCEPTED_ACTION =
   "h-11 justify-self-start text-[0.9375rem] font-normal text-ink-soft hover:text-ink sm:h-14 sm:px-2";
 const ACCEPTED_BOX =
-  "@container flex h-14 items-center gap-3 border border-line bg-paper px-3 sm:px-4";
+  "@container flex h-14 items-center gap-3 rounded-md border border-line bg-paper px-3 sm:px-4";
 const ACCEPTED_TEXT =
   "flex min-w-0 flex-1 flex-col leading-tight @[23rem]:flex-row @[23rem]:items-baseline @[23rem]:justify-between @[23rem]:gap-4";
 /** Success moment: the box fades in and settles 4px (200ms); skipped under reduced motion. */
 const SETTLE =
   "motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-200 motion-safe:ease-out";
 
-/** lucide's check path, inline so its stroke can draw itself once on success. */
+/** lucide's check path, inline so its stroke can draw itself once on success (teal-deep on the teal disc). */
 function DrawnCheck({ draw }: { draw: boolean }) {
   const pathRef = React.useRef<SVGPathElement>(null);
 
@@ -287,7 +288,7 @@ function DrawnCheck({ draw }: { draw: boolean }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -311,7 +312,10 @@ export function CodeAccepted(props: CodeAcceptedProps) {
         <p className={LABEL_TEXT}>{copy.label}</p>
         <div className={ACCEPTED_GRID}>
           <div className={cn(ACCEPTED_BOX, FIELD_CELL)}>
-            <span aria-hidden="true" className="size-8 shrink-0 border border-ink/40" />
+            <span
+              aria-hidden="true"
+              className="size-8 shrink-0 rounded-full border border-line-strong bg-teal-soft"
+            />
             <span className="text-ink-muted">{copy.checking}</span>
           </div>
           {/* Same footprint as the reset link, so the box has the same width as in the accepted state. */}
@@ -339,7 +343,7 @@ export function CodeAccepted(props: CodeAcceptedProps) {
 
       <div className={ACCEPTED_GRID}>
         <div className={cn(ACCEPTED_BOX, FIELD_CELL, celebrate && SETTLE)}>
-          <span className="grid size-8 shrink-0 place-items-center bg-ink text-paper">
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-teal text-teal-deep">
             <DrawnCheck draw={celebrate} />
           </span>
           <span className={ACCEPTED_TEXT}>

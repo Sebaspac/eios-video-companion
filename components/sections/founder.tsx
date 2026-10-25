@@ -14,8 +14,9 @@ const isYear = (value: string) => /^\d{4}$/.test(value);
 /*
  * One DOM order serves both layouts. Mobile (briefing): heading → portrait →
  * body → milestones → link. Desktop 55/45: text in columns 1–6, portrait in
- * 8–12 spanning all text rows; the last row is 1fr so any extra portrait
- * height collects below the link and the text column stays grouped.
+ * 8–12 spanning all text rows and centred against them; the last row is 1fr
+ * so any extra portrait height collects below the link and the text column
+ * stays grouped.
  */
 export function Founder() {
   return (
@@ -28,17 +29,17 @@ export function Founder() {
           <WithBookTitle text={founder.title} />
         </h2>
 
-        <figure className="mt-10 w-full max-w-[440px] lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:ml-auto lg:self-start">
-          <div className="relative aspect-[344/397] overflow-hidden bg-surface-muted">
+        <figure className="mt-10 w-full max-w-[400px] lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-center">
+          <div className="relative aspect-[344/397] overflow-hidden rounded-xl bg-teal-soft">
             <Image
               src="/brand/portrait-michael-barten-renon.webp"
               alt={founder.portraitAlt}
               fill
-              sizes="(min-width: 480px) 440px, calc(100vw - 2.5rem)"
-              className="object-cover grayscale"
+              sizes="(min-width: 440px) 400px, calc(100vw - 2.5rem)"
+              className="object-cover"
             />
           </div>
-          <figcaption className="mt-4 border-t border-ink pt-3">
+          <figcaption className="mt-4">
             <span className="block font-medium text-ink">
               <WithBookTitle text={founder.portraitName} />
             </span>
@@ -64,12 +65,12 @@ export function Founder() {
               {isYear(milestone.year) ? (
                 <time
                   dateTime={milestone.year}
-                  className="font-mono text-data text-ink"
+                  className="font-mono text-caption text-teal-strong"
                 >
                   {milestone.year}
                 </time>
               ) : (
-                <span className="font-mono text-data text-ink">
+                <span className="font-mono text-caption text-teal-strong">
                   {milestone.year}
                 </span>
               )}

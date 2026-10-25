@@ -39,10 +39,10 @@ EioS (Emotion Isolating Operative Suggestion Therapy) is a structured method wit
 
 ## Brand Commitments
 
-- EioS brand, not New Edge: white #FFFFFF, black #0A0A0A, red #FE0101 as accent only, never large areas. No violet New Edge gradients.
-- Typography per brand book: Archivo Bold (headlines), Inter SemiBold (subheads), Inter Regular (body), IBM Plex Mono (data).
+- EioS brand, not New Edge: white #FFFFFF, black #0A0A0A for type and primary buttons. Design revision v2 (requested by the agency for EioS on 2026-10-24: "more elegant, less depressing, more harmonious proportions") makes app teal #0ECFBF the interface accent, with derived tones for text, focus and deep surfaces. Red #FE0101 stays in the logo's i-dot and in error states only. No violet New Edge gradients.
+- Typography per brand book: Archivo (headlines, set at SemiBold 600 since v2 for a calmer page), Inter SemiBold (subheads), Inter Regular (body), IBM Plex Mono (codes and years).
 - Primary mark: wordmark „EioS“ in a black frame with a red i-dot, on light backgrounds. White knockout variant for dark surfaces.
-- System rules: primary buttons black with white text, at most one red CTA per screen; form fields white with thin black border and a red focus mark; icons reduced and line-based; interface tone direct, no exclamation marks, no hype.
+- System rules (v2): primary buttons black with white text and soft 12px corners, one primary action per screen (its arrow in app teal); form fields white with a thin cool-grey border and a teal focus ring; soft rounded surfaces instead of black frames; icons reduced and line-based; interface tone direct, no exclamation marks, no hype.
 - Voice: sober, evidence-close, no healing promises, no buzzwords („Transformation“, „Revolution“), peer language, not sales language.
 - Imagery: documentary, not staged. No stock wellness clichés, no smiling-stock people, no AI-generated imagery or testimonials.
 
@@ -61,7 +61,7 @@ EioS (Emotion Isolating Operative Suggestion Therapy) is a structured method wit
 1. Explain before access: the reader understands EioS and Michael before reaching the video.
 2. The video is the destination: every section leads calmly toward the access block.
 3. Say only what can be shown: no efficacy claims, no invented proof.
-4. Calm over clever: generous whitespace, one accent, nothing that pressures a distressed reader.
+4. Calm over clever: generous whitespace, one accent (app teal), light surfaces, nothing that pressures a distressed reader.
 5. The official website is the onward path, linked from several places.
 
 ## Accessibility & Inclusion

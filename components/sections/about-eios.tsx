@@ -37,16 +37,17 @@ export function AboutEios() {
   return (
     <section id="about" aria-labelledby="about-title" className="section-y">
       {/*
-       * Desktop: the h2 gets its own row, so the schema starts in the next row
-       * and its frame lines up with the definition's first line (cap height:
-       * the definition's 1.5rem top margin plus ~9px from line top to caps).
+       * One DOM order for both layouts (heading → text → schema), placed by
+       * the grid only. Desktop shares the page's two-column track: schema
+       * panel left (columns 1–5), heading and text right (7–12); the panel
+       * spans both text rows and is centred against the whole text block.
        */}
-      <div className="page-container grid lg:grid-cols-[11fr_9fr] lg:grid-rows-[auto_1fr] lg:gap-x-16">
-        <h2 id="about-title" className="text-h2 lg:col-start-1 lg:row-start-1">
+      <div className="page-container grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8">
+        <h2 id="about-title" className="text-h2 lg:col-span-6 lg:col-start-7 lg:row-start-1">
           <WithBookTitle text={about.title} />
         </h2>
 
-        <div className="lg:col-start-1 lg:row-start-2">
+        <div className="lg:col-span-6 lg:col-start-7 lg:row-start-2">
           {/* Answer first: this sentence must stand on its own (snippets, AI answers). */}
           <p className="measure mt-6 text-lead text-ink-soft">
             <WithBookTitle text={about.definition} />
@@ -81,7 +82,7 @@ export function AboutEios() {
           </p>
         </div>
 
-        <div className="mt-14 lg:col-start-2 lg:row-start-2 lg:mt-[calc(1.5rem+9px)] lg:self-start">
+        <div className="mt-12 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-center">
           <StepSchema {...about.schema} />
         </div>
       </div>
