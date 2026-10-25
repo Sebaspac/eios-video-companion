@@ -26,6 +26,7 @@ export type AccessErrorKind =
   | "not_recognised"
   | "too_many"
   | "server"
+  | "unavailable"
   | "expired";
 
 export const ERROR_MESSAGES: Record<AccessErrorKind, string> = {
@@ -33,7 +34,16 @@ export const ERROR_MESSAGES: Record<AccessErrorKind, string> = {
   not_recognised: copy.errors.notRecognised,
   too_many: copy.errors.tooMany,
   server: copy.errors.server,
+  unavailable: copy.errors.unavailable,
   expired: copy.errors.expired,
+};
+
+/** Errors the reader cannot fix by retyping get a way to reach a person. */
+const HELP_PROMPT: Partial<Record<AccessErrorKind, string>> = {
+  not_recognised: copy.errors.notRecognisedHelp,
+  too_many: copy.errors.helpPrompt,
+  server: copy.errors.helpPrompt,
+  unavailable: copy.errors.helpPrompt,
 };
 
 /*
@@ -177,9 +187,9 @@ export function CodeForm({
                 <p>
                   <RichText text={ERROR_MESSAGES[error]} />
                 </p>
-                {error === "not_recognised" && (
+                {HELP_PROMPT[error] && (
                   <p className="mt-1">
-                    <RichText text={copy.errors.notRecognisedHelp} />{" "}
+                    <RichText text={HELP_PROMPT[error]} />{" "}
                     <a
                       href={site.links.contact}
                       {...newTabProps}

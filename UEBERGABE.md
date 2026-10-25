@@ -25,7 +25,7 @@ Freigeschaltet wird nur mit einem gültigen Code aus dem Buch. Die Codes stehen 
 2. Als Key tragen Sie `ACCESS_CODES` ein. Als Value folgen die Codes, getrennt durch Komma oder Zeilenumbruch, z. B. `ABCD-EFGH-1234, WXYZ-5678-QRST`. Lassen Sie den Wert „secret“ und den Scope „Functions“ bzw. „All“ aktiv.
 3. Wählen Sie **Deploys → Trigger deploy → Deploy project**. Neue Werte greifen erst nach einem Deploy.
 
-Solange keine Codes hinterlegt sind, kann niemand freischalten. Die Seite zeigt dann eine neutrale Fehlermeldung. Wenn Sie die Codes ändern, werden bestehende Freischaltungen ungültig, und die Leser geben ihren Code einfach erneut ein.
+Solange keine Codes hinterlegt sind, kann niemand freischalten. Die Seite zeigt dann „Video access is not available right now. Please try again later.“ mit einem Link zum EioS-Kontakt. Wenn Sie die Codes ändern, werden bestehende Freischaltungen ungültig, und die Leser geben ihren Code einfach erneut ein.
 
 ### 2. Videodateien nachliefern
 

@@ -48,6 +48,8 @@ Die Zielgruppe ist potenziell angstbelastet, deshalb gilt für diese Seite:
 
 Alle Texte wurden am 24.10.2026 von EioS 1:1 abgenommen. Das gilt auch für die gesundheitsnahen Formulierungen, den Krisenhinweis, die Eckdaten (2009, 2013, 2017, 2026) und die Links auf eiostherapie.de. Künftige Änderungen an gesundheitsbezogenen Aussagen bitte erneut fachlich freigeben.
 
+Am 25.10.2026 wurden Mikrotexte nach einer UX-Analyse überarbeitet: Fehlermeldungen mit Kontaktlink, eine eigene Meldung bei abgeschaltetem Zugang, Begriffe vereinheitlicht und der Hero-Lead gekürzt. Gesundheitsbezogene Aussagen sind davon nicht betroffen. Details und offene Punkte stehen in [UX-ANALYSE.md](UX-ANALYSE.md).
+
 ## Bewusst nicht verwendet (Vorschlag zur Entscheidung)
 
 - **„Über 80.000 dokumentierte Anwendungen“** (Brand Book): stärkster Social Proof, aber eine Aussage mit Wirkungsnähe. Er steht nur dann auf der Seite, wenn EioS ihn fachlich und rechtlich freigibt.

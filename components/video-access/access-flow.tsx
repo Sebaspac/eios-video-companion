@@ -349,7 +349,8 @@ export function AccessFlow({ header }: AccessFlowProps) {
       else if (response.status === 401) outcome = "not_recognised";
       else if (response.status === 400) outcome = "format";
       else if (response.status === 429) outcome = "too_many";
-      // 503 (codes not configured), 413 and network errors share the generic message.
+      else if (response.status === 503) outcome = "unavailable";
+      // 413 and network errors share the generic message.
       else outcome = "server";
     } catch {
       outcome = "server";

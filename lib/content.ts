@@ -19,8 +19,8 @@ const languageList = `${languageNames.slice(0, -1).join(", ")} and ${languageNam
 export const content = {
   meta: {
     /** Editorial date of the last content change (freshness signal, JSON-LD dateModified). */
-    updated: "2026-10-24",
-    updatedLabel: "Last updated 24 October 2026",
+    updated: "2026-10-25",
+    updatedLabel: "Last updated 25 October 2026",
     title: "„Angst? Und weg!“ – Companion Video | EioS",
     description:
       "For readers of „Angst? Und weg!“ by Michael Barten-Renon: what EioS is, and how to unlock the companion video with the code in your book.",
@@ -30,7 +30,7 @@ export const content = {
     about: "What is EioS",
     founder: "Meet Michael",
     watch: "Watch your video",
-    visit: "Visit EioS",
+    visit: "Official website",
     menu: "Menu",
     close: "Close",
     homeLabel: "EioS home",
@@ -40,7 +40,7 @@ export const content = {
   hero: {
     titleStrong: "Your companion video",
     titleLight: "to „Angst? Und weg!“",
-    lead: "Understand the EioS method from the person who developed it. Michael Barten-Renon guides you step by step, in your language. Learn at your own pace and revisit the guidance whenever you need it.",
+    lead: "Understand the EioS method from the person who developed it. Michael Barten-Renon guides you step by step, in your language and at your own pace.",
     primaryCta: "Unlock my video",
     secondaryCta: "What is EioS?",
     reassurance: ["Included with your book", "No account needed"],
@@ -101,7 +101,7 @@ export const content = {
   access: {
     sectionLabel: "Access your companion video",
     title: "Unlock your companion video",
-    intro: "Ready to watch? Three short steps: enter the code from your book, choose your language, press play.",
+    intro: "Three short steps: enter the code from your book, choose your language, press play.",
     steps: ["Enter code", "Choose language", "Watch"],
     code: {
       label: "Book access code",
@@ -115,9 +115,13 @@ export const content = {
           "This code didn’t work. Please check it against your book – similar characters such as O and 0 or I and 1 are easy to mix up.",
         notRecognisedHelp: "Still not working?",
         notRecognisedHelpLink: "Contact the EioS team",
+        /** Prefix of the help link under every error the reader cannot fix alone. */
+        helpPrompt: "Need help?",
         server: "Something went wrong on our side. Please try again in a moment.",
-        expired: "Please enter the code from your book again.",
-        tooMany: "Too many attempts. Please wait a few minutes and try again.",
+        /** 503: video access is switched off on the server (e.g. no codes configured). */
+        unavailable: "Video access is not available right now. Please try again later.",
+        expired: "Your saved access has ended. Please enter the code from your book again.",
+        tooMany: "Too many attempts. Please wait about 10 minutes, then try again.",
       },
       accepted: "Code accepted",
       acceptedSaved: "Saved in this browser.",
@@ -128,7 +132,7 @@ export const content = {
     language: {
       label: "Choose your language",
       placeholder: "Select a language",
-      lockedHelper: "Available once your code is unlocked.",
+      lockedHelper: "Available once your video is unlocked.",
       /** Live-region announcement when the browser language was preselected (default effect). */
       preselected: (language: string) =>
         `${language} selected based on your browser. You can change it.`,
@@ -137,10 +141,10 @@ export const content = {
       locked: "Unlock with the code from your book",
       chooseLanguage: "Choose your language to start",
       placeholderTitle: (language: string) => `The ${language} video is being prepared.`,
-      placeholderNote: "Please check back soon.",
+      placeholderNote: "Please check back soon. Your access stays saved in this browser.",
       retry: "Try again",
     },
-    returnNote: "Once unlocked, your access is saved in this browser (unless you clear its data), so you can come back to the video later.",
+    returnNote: "Once unlocked, this browser remembers your access, so you can return without the code. On another device, simply enter it again.",
   },
 
   faq: {
@@ -169,7 +173,7 @@ export const content = {
       },
       {
         q: "Can I watch the video again later?",
-        a: "Yes. Once unlocked, your access is saved in this browser (unless you clear its data), so you can pause, rewatch and return whenever you need to.",
+        a: "Yes. Once unlocked, your access is saved in this browser (unless you clear its data), so you can pause, rewatch and return whenever you need to. On another device or browser, simply enter the code from your book again.",
       },
       {
         q: "My code doesn’t work. What can I do?",
@@ -189,7 +193,7 @@ export const content = {
 
   explore: {
     title: "Learn more on the official EioS website",
-    body: "Find out more about the EioS approach, its background and the resources available on the official website.",
+    body: "Read more about the EioS approach and its background, and find further resources.",
     cta: "Visit the official EioS website",
   },
 

@@ -473,7 +473,7 @@ The shadcn Button (cva), calm and solid.
   - the access form's submit button (`lg`)
   - "Watch your video" in the mobile menu (`lg`, full width)
   - "Go to your video" on the 404 page (`lg`)
-- **Outline:** paper with a 1px `line-strong` border and ink text. On hover the border turns `teal-strong` and the fill teal-soft. Used for "Visit EioS" (`sm` in the header, `lg` full width in the menu).
+- **Outline:** paper with a 1px `line-strong` border and ink text. On hover the border turns `teal-strong` and the fill teal-soft. Used for "Official website" (`sm` in the header, `lg` full width in the menu).
 - **Ghost:** transparent ink with a teal-soft hover. Used for the mobile "Menu / Close" toggle (with `MenuToggleIcon`, 300ms) and the icon controls built on Button.
 - **Link:** ink text with a 2px teal underline at a 0.35em offset, which turns `teal-strong` on hover. It has no height of its own, so consumers add `min-h-11`.
 - **Invalid:** `aria-invalid` turns the border red, as on fields.
@@ -506,10 +506,10 @@ All fields share one surface (`fieldSurface`): paper, 12px radius, a 1px `line-f
 - **Header:** sticky, 72px, paper, with no hairline. `shadow-soft` fades in over 300ms once the page has scrolled 8px or the menu is open.
   - Logo: 36px tall (40px from `md`).
   - Links "What is EioS / Meet Michael / Watch your video": 15px medium ink, 44px tall, 32–40px apart. Hover shows a 2px teal underline (0.4em offset). The current section's link keeps the underline in `teal-strong` (`aria-current`, set by an IntersectionObserver).
-  - The row ends with an outline `sm` "Visit EioS" button.
+  - The row ends with an outline `sm` "Official website" button.
 - **Mobile menu (<768px):** the ghost toggle opens a full-height, square paper sheet below the header. It fades and slides in over 200ms, and the header's soft shadow divides the two.
   - Rows are 64px tall, set in Archivo 600 at headline size and divided by `line` hairlines. The current row is underlined in `teal-strong`.
-  - Below the rows sit the full-width signal "Watch your video" and the outline "Visit EioS".
+  - Below the rows sit the full-width signal "Watch your video" and the outline "Official website".
   - While the menu is open, the rest of the page is inert and scroll-locked. Escape closes it and returns focus. It closes automatically at `md`.
 - **Footer:** paper, with no top border; the Explore panel above closes the content.
   - Top row: the logo (28px, with its title) and five links at 15px ink with a 44px minimum height. Hover shows the 2px teal underline. "FAQ" is internal. The other four are external and carry an `ink-muted` new-tab arrow.
